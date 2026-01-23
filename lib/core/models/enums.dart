@@ -1,0 +1,1 @@
+enum FieldTypeEnum { text, password }
