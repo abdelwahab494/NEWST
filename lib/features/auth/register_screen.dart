@@ -1,25 +1,45 @@
 import 'package:newst/imports.dart';
 
-class RegisterScreen extends StatelessWidget {
+class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailC = TextEditingController();
+  final TextEditingController _passwordC = TextEditingController();
+  final TextEditingController _confirmPasswordC = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    _emailC.dispose();
+    _passwordC.dispose();
+    _confirmPasswordC.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
-    return Scaffold(
-      body: Container(
-        width: size.width,
-        height: size.height,
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/onboarding/background.png"),
-            fit: BoxFit.fill,
-          ),
-        ),
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Container(
+            width: size.width,
+            height: size.height,
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/onboarding/background.png"),
+                fit: BoxFit.fill,
+              ),
+            ),
+            child: Form(
+              key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -30,35 +50,43 @@ class RegisterScreen extends StatelessWidget {
                   ),
                   Text("Welcome to Newst", style: AppFonts.time20bold(context)),
                   Gap(16),
-                  Text("Email", style: AppFonts.time16regular(context)),
-                  Gap(8),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "Enter your email",
-                    ),
+                  CustomTextField(
+                    controller: _emailC,
+                    validator: (value) =>
+                        context.read<AuthController>().emailValidator(value),
+                    hint: "Enter your email",
+                    title: "Email",
                   ),
                   Gap(12),
-                  Text("Password", style: AppFonts.time16regular(context)),
-                  Gap(8),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "Enter your password",
-                    ),
+                  CustomTextField(
+                    controller: _passwordC,
+                    validator: (value) =>
+                        context.read<AuthController>().passwordValidator(value),
+                    hint: "Enter your password",
+                    title: "Password",
+                    fieldType: FieldTypeEnum.password,
                   ),
                   Gap(12),
-                  Text(
-                    "Confirm Password",
-                    style: AppFonts.time16regular(context),
-                  ),
-                  Gap(8),
-                  TextFormField(
-                    cursorColor: AppColors.primary,
-                    decoration: InputDecoration(
-                      hintText: "Confirm your password",
-                    ),
+                  CustomTextField(
+                    controller: _confirmPasswordC,
+                    validator: (value) =>
+                        context.read<AuthController>().confirmPasswordValidator(
+                          value,
+                          password: _passwordC.text.trim(),
+                          confirmPassword: _confirmPasswordC.text.trim(),
+                        ),
+                    hint: "Confirm your password",
+                    title: "Confirm Password",
+                    fieldType: FieldTypeEnum.password,
                   ),
                   Gap(20),
-                  FilledButton(onPressed: () {}, child: Text("Sign Up")),
+                  FilledButton(
+                    onPressed: () => context.read<AuthController>().signIn(
+                      context: context,
+                      formKey: _formKey,
+                    ),
+                    child: Text("Sign Up"),
+                  ),
                   Gap(24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -78,7 +106,7 @@ class RegisterScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

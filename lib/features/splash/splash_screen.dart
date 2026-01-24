@@ -15,17 +15,22 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigateAfterSplash() async {
-    await Future.delayed(Duration(seconds: 2));
     final bool onboardingBool = OnboardingHelper.getOnboardingBool();
-    if (mounted) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (c) =>
-              onboardingBool ? const RootScreen() : OnboardingScreen(),
-        ),
-      );
+    final bool isLoginBool = LoginHelper.getLoginBool();
+    await Future.delayed(Duration(seconds: 2));
+    if (!mounted) return;
+    Widget nextScreen;
+    if (!onboardingBool) {
+      nextScreen = OnboardingScreen();
+    } else if (!isLoginBool) {
+      nextScreen = LoginScreen();
+    } else {
+      nextScreen = RootScreen();
     }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (c) => nextScreen),
+    );
   }
 
   @override

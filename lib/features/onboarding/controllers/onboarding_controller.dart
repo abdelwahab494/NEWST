@@ -16,10 +16,13 @@ class OnboardingController extends ChangeNotifier {
     required BuildContext context,
     bool isSkip = false,
   }) async {
+    final bool isLoginBool = LoginHelper.getLoginBool();
     if (isLastPage || isSkip) {
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (c) => RootScreen()));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
+        ),
+      );
       await OnboardingHelper.setOnboardingBool(true);
     } else {
       pageController.nextPage(

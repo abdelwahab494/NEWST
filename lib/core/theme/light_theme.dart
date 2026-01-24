@@ -86,5 +86,6 @@ ThemeData lightTheme = ThemeData(
       borderSide: BorderSide.none,
       borderRadius: BorderRadius.circular(3),
     ),
+    errorStyle: TextStyle(fontWeight: FontWeight.w700),
   ),
 );
