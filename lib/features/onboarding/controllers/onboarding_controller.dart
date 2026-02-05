@@ -16,7 +16,7 @@ class OnboardingController extends ChangeNotifier {
     required BuildContext context,
     bool isSkip = false,
   }) async {
-    final bool isLoginBool = LoginHelper.getLoginBool();
+    final bool isLoginBool = AuthHelper.getLoginBool();
     if (isLastPage || isSkip) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(

@@ -81,9 +81,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   Gap(20),
                   FilledButton(
-                    onPressed: () => context.read<AuthController>().signIn(
+                    onPressed: () => context.read<AuthController>().signUp(
                       context: context,
                       formKey: _formKey,
+                      email: _emailC.text.trim(),
+                      password: _passwordC.text.trim(),
                     ),
                     child: Text("Sign Up"),
                   ),

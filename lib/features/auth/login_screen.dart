@@ -35,7 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage("assets/onboarding/background.png"),
+                    image: AssetImage(AppImages.background),
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
-                        child: Image.asset("assets/splash/logo.png"),
+                        child: Image.asset(AppImages.logo),
                       ),
                       Text(
                         "Welcome to Newst",
@@ -77,6 +77,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () => context.read<AuthController>().signIn(
                           context: context,
                           formKey: _formKey,
+                          email: _emailC.text.trim(),
+                          password: _passwordC.text.trim()
                         ),
                         child: Text("Sign In"),
                       ),

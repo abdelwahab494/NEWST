@@ -1,7 +1,7 @@
 import 'package:newst/imports.dart';
 
 class AppColors {
-  static const Color bg1 = Color(0xffD3D3D3);
+  static const Color bg1 = Color(0xfff5f5f4);
   static const Color bg2 = Color(0xffFCFCFC);
   static const Color primary = Color(0xffC53030);
   static const Color text = Color(0xff141414);

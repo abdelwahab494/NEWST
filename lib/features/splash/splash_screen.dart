@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _navigateAfterSplash() async {
     final bool onboardingBool = OnboardingHelper.getOnboardingBool();
-    final bool isLoginBool = LoginHelper.getLoginBool();
+    final bool isLoginBool = AuthHelper.getLoginBool();
     await Future.delayed(Duration(seconds: 2));
     if (!mounted) return;
     Widget nextScreen;
@@ -42,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
         height: size.height,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/splash/bg.png"),
+            image: AssetImage(AppImages.splash),
             fit: BoxFit.fill,
           ),
         ),

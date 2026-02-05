@@ -11,6 +11,11 @@ ThemeData lightTheme = ThemeData(
       color: AppColors.text1,
       letterSpacing: 0,
     ),
+    displaySmall: GoogleFonts.libreBaskerville(
+      fontWeight: FontWeight.w700,
+      fontSize: 16,
+      color: AppColors.text,
+    ),
     titleMedium: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
       fontSize: 16,
@@ -30,6 +35,13 @@ ThemeData lightTheme = ThemeData(
       fontWeight: FontWeight.w400,
       fontSize: 14,
       color: AppColors.text,
+    ),
+    labelMedium: GoogleFonts.schibstedGrotesk(
+      fontWeight: FontWeight.w400,
+      fontSize: 14,
+      color: AppColors.text,
+      decoration: TextDecoration.underline,
+      decorationColor: AppColors.text,
     ),
   ),
   textButtonTheme: TextButtonThemeData(

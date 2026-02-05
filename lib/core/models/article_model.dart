@@ -28,7 +28,7 @@ class ArticleModel {
       title: json["title"] ?? "",
       description: json["description"] ?? "",
       url: json["url"] ?? "",
-      urlToImage: json["urlToImage"] ?? "https://via.placeholder.com/300x200",
+      urlToImage: json["urlToImage"] ?? "",
       publishedAt: json["publishedAt"] != null
           ? DateTime.parse(json["publishedAt"])
           : DateTime.now(),

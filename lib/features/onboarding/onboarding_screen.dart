@@ -6,19 +6,19 @@ class OnboardingScreen extends StatelessWidget {
   final PageController pageController = PageController();
   final List<OnboardingModel> screens = [
     OnboardingModel(
-      image: "onboarding 1.png",
+      image: AppImages.onboarding1,
       title: "Trending News",
       description:
           "Stay in the loop with the biggest breaking stories in a stunning visual slider. Just swipe to explore what's trending right now!",
     ),
     OnboardingModel(
-      image: "onboarding 2.png",
+      image: AppImages.onboarding2,
       title: "Pick What You Love",
       description:
           "No more endless scrolling! Tap into your favorite topics like Tech, Politics, or Sports and get personalized news in seconds",
     ),
     OnboardingModel(
-      image: "onboarding 3.png",
+      image: AppImages.onboarding3,
       title: "Save It. Read It Later. Stay Smart.",
       description:
           "Found something interesting? Tap the bookmark and come back to it anytime. Never lose a great read again!",
@@ -73,7 +73,7 @@ class OnboardingScreen extends StatelessWidget {
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset("assets/onboarding/${screen.image}"),
+                              Image.asset(screen.image),
                               Gap(24),
                               Text(
                                 screen.title,
