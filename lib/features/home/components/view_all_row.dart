@@ -1,10 +1,15 @@
 import 'package:newst/imports.dart';
 
 class ViewAllRow extends StatelessWidget {
-  const ViewAllRow({super.key, required this.title, this.titleColor, required this.onTap});
+  const ViewAllRow({
+    super.key,
+    required this.title,
+    this.titleColor,
+    required this.onTap,
+  });
   final String title;
   final Color? titleColor;
-  final Function onTap;
+  final Function() onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class ViewAllRow extends StatelessWidget {
             style: AppFonts.time16bold(context).copyWith(color: titleColor),
           ),
           InkWell(
-            onTap: () => onTap,
+            onTap: onTap,
             child: Text(
               "view all",
               style: AppFonts.viewAll(

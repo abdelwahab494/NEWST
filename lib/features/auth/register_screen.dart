@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             padding: EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("assets/onboarding/background.png"),
+                image: AssetImage(AppImages.background),
                 fit: BoxFit.fill,
               ),
             ),
@@ -46,7 +46,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
-                    child: Image.asset("assets/splash/logo.png"),
+                    child: Image.asset(AppImages.logo),
                   ),
                   Text("Welcome to Newst", style: AppFonts.time20bold(context)),
                   Gap(16),

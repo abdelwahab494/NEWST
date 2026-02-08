@@ -2,9 +2,7 @@ import 'package:newst/imports.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class EverythingListView extends StatelessWidget {
-  const EverythingListView({
-    super.key,
-  });
+  const EverythingListView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,6 +11,10 @@ class EverythingListView extends StatelessWidget {
         switch (p.everythingStatus) {
           case RequestStatusEnum.loading:
             return Skeletonizer(
+              effect: ShimmerEffect(
+                baseColor: Colors.grey.shade500,
+                highlightColor: Colors.white,
+              ),
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 separatorBuilder: (context, index) => Gap(12),
@@ -51,8 +53,8 @@ class EverythingListView extends StatelessWidget {
                                 begin: Alignment.bottomCenter,
                                 end: Alignment.topCenter,
                                 colors: [
-                                  Colors.black.withOpacity(0.9),
-                                  Colors.black.withOpacity(0.6),
+                                  Colors.black.onOpacity(0.9),
+                                  Colors.black.onOpacity(0.6),
                                   Colors.transparent,
                                 ],
                               ),
@@ -92,10 +94,7 @@ class EverythingListView extends StatelessWidget {
                                     ),
                                     Flexible(
                                       child: Text(
-                                        AppFonts.formatDate(
-                                          dateTime: DateTime.now(),
-                                          formatType: FormatDateEnum.difference,
-                                        ),
+                                        DateTime.now().formatDate(),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppFonts.time12regular(
@@ -137,15 +136,8 @@ class EverythingListView extends StatelessWidget {
                       alignment: Alignment.bottomLeft,
                       children: [
                         Positioned.fill(
-                          child: Image.network(
-                            artical.urlToImage,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Image.asset(
-                                AppImages.placeholder,
-                                fit: BoxFit.cover,
-                              );
-                            },
+                          child: CustomCachedNetworkImage(
+                            imageUrl: artical.urlToImage,
                           ),
                         ),
                         Container(
@@ -155,8 +147,8 @@ class EverythingListView extends StatelessWidget {
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
                               colors: [
-                                Colors.black.withOpacity(0.9),
-                                Colors.black.withOpacity(0.6),
+                                Colors.black.onOpacity(0.9),
+                                Colors.black.onOpacity(0.6),
                                 Colors.transparent,
                               ],
                             ),
@@ -196,10 +188,7 @@ class EverythingListView extends StatelessWidget {
                                   ),
                                   Flexible(
                                     child: Text(
-                                      AppFonts.formatDate(
-                                        dateTime: artical.publishedAt,
-                                        formatType: FormatDateEnum.difference,
-                                      ),
+                                      artical.publishedAt.formatDate(),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: AppFonts.time12regular(

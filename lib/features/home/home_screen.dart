@@ -11,13 +11,18 @@ class HomeScreen extends StatelessWidget {
         return Scaffold(
           body: RefreshIndicator(
             color: Theme.of(context).primaryColor,
-            onRefresh: () => context.read<HomeController>().getEverything(),
+            onRefresh: () async {
+              final HomeController controller = context.read<HomeController>();
+              await Future.wait([
+                controller.getEverything(),
+                controller.getTopHeadlines(),
+              ]);
+            },
             child: CustomScrollView(
               slivers: <Widget>[
                 HomeSliverAppbar(),
-                SliverToBoxAdapter(
-                  child: ViewAllRow(title: "Categories", onTap: () {}),
-                ),
+                THCategoriesListView(),
+                THSection(),
               ],
             ),
           ),

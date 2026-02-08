@@ -11,4 +11,9 @@ class AppImages {
   static const String appbarBg = "assets/home/appbar_bg.jpg";
 
   static const String placeholder = "assets/home/placeholder.jpeg";
+
+  static const String homeIcon = "assets/icons/home.svg";
+  static const String searchIcon = "assets/icons/search.svg";
+  static const String bookmarkIcon = "assets/icons/bookmark.svg";
+  static const String profileIcon =  "assets/icons/profile.svg";
 }

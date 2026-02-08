@@ -7,15 +7,34 @@ class HomeController extends ChangeNotifier {
   String? _errorMessage;
   RequestStatusEnum _everythingStatus = RequestStatusEnum.loaded;
   RequestStatusEnum _topHeadlinesStatus = RequestStatusEnum.loaded;
+  final List<String> _categories = [
+    "general",
+    "business",
+    "entertainment",
+    "health",
+    "science",
+    "sports",
+    "technology",
+  ];
+  String? _selectedCategory = "general";
 
   List<ArticleModel> get everything => _everything;
   List<ArticleModel> get topHeadlines => _topHeadlines;
   String? get errorMessage => _errorMessage;
   RequestStatusEnum get everythingStatus => _everythingStatus;
   RequestStatusEnum get topHeadlinesStatus => _topHeadlinesStatus;
+  List<String> get categories => _categories;
+  String? get selectedCategory => _selectedCategory;
+
+  set selectedCategory(String? value) {
+    _selectedCategory = value;
+    getTopHeadlines();
+    notifyListeners();
+  }
 
   HomeController() {
     getEverything();
+    getTopHeadlines();
   }
 
   Future<void> getEverything() async {
@@ -25,14 +44,9 @@ class HomeController extends ChangeNotifier {
 
       final NewsModel everythingModel = await apiService.get(
         endPoint: ApiConfigs.everything,
-        params: {"language": "fr"},
+        params: {"language": "en"},
       );
-      _everything = everythingModel.articles
-          .where(
-            (element) =>
-                element.urlToImage != "" && element.urlToImage.isNotEmpty,
-          )
-          .toList();
+      _everything = everythingModel.articles;
       _everythingStatus = RequestStatusEnum.loaded;
     } catch (e) {
       _everythingStatus = RequestStatusEnum.error;
@@ -47,13 +61,9 @@ class HomeController extends ChangeNotifier {
 
       final NewsModel topHeadlinesModel = await apiService.get(
         endPoint: ApiConfigs.topHeadlines,
+        params: {"category": _selectedCategory},
       );
-      _topHeadlines = topHeadlinesModel.articles
-          .where(
-            (element) =>
-                element.urlToImage != "" && element.urlToImage.isNotEmpty,
-          )
-          .toList();
+      _topHeadlines = topHeadlinesModel.articles;
       _topHeadlinesStatus = RequestStatusEnum.loaded;
     } catch (e) {
       _topHeadlinesStatus = RequestStatusEnum.error;

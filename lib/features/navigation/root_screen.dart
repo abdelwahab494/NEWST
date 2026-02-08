@@ -19,7 +19,7 @@ class RootScreen extends StatelessWidget {
                 items: [
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
-                      "assets/icons/home.svg",
+                      AppImages.homeIcon,
                       colorFilter: ColorFilter.mode(
                         p.isSelectedScreen(0)
                             ? AppColors.primary
@@ -32,7 +32,7 @@ class RootScreen extends StatelessWidget {
                   ),
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
-                      "assets/icons/search.svg",
+                      AppImages.searchIcon,
                       colorFilter: ColorFilter.mode(
                         p.isSelectedScreen(1)
                             ? AppColors.primary
@@ -45,7 +45,7 @@ class RootScreen extends StatelessWidget {
                   ),
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
-                      "assets/icons/bookmark.svg",
+                      AppImages.bookmarkIcon,
                       colorFilter: ColorFilter.mode(
                         p.isSelectedScreen(2)
                             ? AppColors.primary
@@ -58,7 +58,7 @@ class RootScreen extends StatelessWidget {
                   ),
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
-                      "assets/icons/profile.svg",
+                     AppImages.profileIcon,
                       colorFilter: ColorFilter.mode(
                         p.isSelectedScreen(3)
                             ? AppColors.primary
