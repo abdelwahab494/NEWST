@@ -26,7 +26,7 @@ class THCategoriesListView extends StatelessWidget {
                   ),
                 ),
               SizedBox(
-                height: 30,
+                height: 30.h  ,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: p.categories.length,
@@ -48,12 +48,12 @@ class THCategoriesListView extends StatelessWidget {
                                 color: isSelected
                                     ? Theme.of(context).primaryColor
                                     : null,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                               ),
                             ),
                             if (isSelected)
                               Container(
-                                height: 2,
+                                height: 2.h,
                                 color: Theme.of(context).primaryColor,
                               ),
                           ],

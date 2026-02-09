@@ -20,6 +20,7 @@ export 'package:newst/core/models/news_model.dart';
 export 'package:newst/core/models/source_model.dart';
 export 'package:newst/core/shared/app_images.dart';
 export 'package:newst/core/shared/custom_cached_network_image.dart';
+export 'package:flutter_screenutil/flutter_screenutil.dart';
 export 'package:newst/core/shared/t_h_categories_list_view.dart';
 export 'package:newst/core/shared/t_h_item.dart';
 export 'package:newst/core/shared/t_h_section.dart';

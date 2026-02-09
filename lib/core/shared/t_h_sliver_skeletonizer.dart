@@ -20,8 +20,8 @@ class THSliverSkeletonizer extends StatelessWidget {
               spacing: 8,
               children: [
                 Container(
-                  width: 142,
-                  height: 85,
+                  width: 142.w,
+                  height: 85.h,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
                     image: DecorationImage(
@@ -42,7 +42,7 @@ class THSliverSkeletonizer extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.time16regular(
                             context,
-                          ).copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                          ).copyWith(fontSize: 14.sp, fontWeight: FontWeight.w600),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -63,7 +63,7 @@ class THSliverSkeletonizer extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppFonts.time12regular(context).copyWith(
-                                  fontSize: 10,
+                                  fontSize: 10.sp,
                                   color: AppColors.text1,
                                 ),
                               ),

@@ -42,6 +42,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         Gap(8),
         TextFormField(
           controller: widget.controller,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) => widget.validator(value),
           obscureText: _obscureText,
           decoration: InputDecoration(

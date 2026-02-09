@@ -13,11 +13,11 @@ class HomeSliverAppbar extends StatelessWidget {
       pinned: true,
       floating: true,
       snap: true,
-      expandedHeight: 310,
-      collapsedHeight: 160,
+      expandedHeight: 310.h,
+      collapsedHeight: 160.h,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
-          height: 250,
+          height: 250.h,
           color: AppColors.bg1,
           child: Stack(
             clipBehavior: Clip.none,
@@ -43,7 +43,7 @@ class HomeSliverAppbar extends StatelessWidget {
         ),
         expandedTitleScale: 1.2,
         titlePadding: EdgeInsets.only(bottom: 10),
-        title: SizedBox(height: 140, child: EverythingListView()),
+        title: SizedBox(height: 140.h, child: EverythingListView()),
       ),
     );
   }

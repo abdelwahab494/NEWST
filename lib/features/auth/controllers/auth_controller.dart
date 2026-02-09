@@ -60,9 +60,9 @@ class AuthController extends ChangeNotifier {
           behavior: SnackBarBehavior.floating,
           margin: const EdgeInsets.all(16),
           content: Row(
-            children: const [
+            children: [
               Icon(Icons.error_outline, color: Colors.white),
-              SizedBox(width: 8),
+              SizedBox(width: 8.w),
               Expanded(
                 child: Text(
                   "Invalid email or password",
@@ -95,9 +95,9 @@ class AuthController extends ChangeNotifier {
           behavior: SnackBarBehavior.floating,
           margin: const EdgeInsets.all(16),
           content: Row(
-            children: const [
+            children:  [
               Icon(Icons.error_outline, color: Colors.white),
-              SizedBox(width: 8),
+              SizedBox(width: 8.w),
               Expanded(
                 child: Text(
                   "This email is already registered",

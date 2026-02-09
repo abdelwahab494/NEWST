@@ -22,10 +22,10 @@ class EverythingListView extends StatelessWidget {
                 itemCount: 5,
                 itemBuilder: (context, index) {
                   return Container(
-                    width: 205,
-                    height: 110,
+                    width: 205.w,
+                    height: 110.h,
                     decoration: BoxDecoration(
-                      border: Border.all(width: 1, color: AppColors.bg2),
+                      border: Border.all(width: 1.w, color: AppColors.bg2),
                       borderRadius: BorderRadius.circular(8),
                       color: AppColors.text1,
                     ),
@@ -47,7 +47,7 @@ class EverythingListView extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            height: 100,
+                            height: 100.h,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.bottomCenter,
@@ -75,7 +75,7 @@ class EverythingListView extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: GoogleFonts.schibstedGrotesk(
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 15,
+                                    fontSize: 15.sp,
                                     color: AppColors.text4,
                                   ),
                                 ),
@@ -99,7 +99,7 @@ class EverythingListView extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: AppFonts.time12regular(
                                           context,
-                                        ).copyWith(fontSize: 10),
+                                        ).copyWith(fontSize: 10.sp),
                                       ),
                                     ),
                                   ],
@@ -123,10 +123,10 @@ class EverythingListView extends StatelessWidget {
               itemBuilder: (context, index) {
                 final ArticleModel artical = p.everything[index];
                 return Container(
-                  width: 205,
-                  height: 110,
+                  width: 205.w,
+                  height: 110.h,
                   decoration: BoxDecoration(
-                    border: Border.all(width: 1, color: AppColors.bg2),
+                    border: Border.all(width: 1.w, color: AppColors.bg2),
                     borderRadius: BorderRadius.circular(8),
                     color: AppColors.text1,
                   ),
@@ -141,7 +141,7 @@ class EverythingListView extends StatelessWidget {
                           ),
                         ),
                         Container(
-                          height: 100,
+                          height: 100.h,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.bottomCenter,
@@ -169,7 +169,7 @@ class EverythingListView extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.schibstedGrotesk(
                                   fontWeight: FontWeight.w700,
-                                  fontSize: 15,
+                                  fontSize: 15.sp,
                                   color: AppColors.text4,
                                 ),
                               ),
@@ -193,7 +193,7 @@ class EverythingListView extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                       style: AppFonts.time12regular(
                                         context,
-                                      ).copyWith(fontSize: 10),
+                                      ).copyWith(fontSize: 10.sp),
                                     ),
                                   ),
                                 ],

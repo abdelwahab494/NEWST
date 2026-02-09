@@ -7,38 +7,38 @@ ThemeData lightTheme = ThemeData(
   textTheme: TextTheme(
     displayMedium: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.bold,
-      fontSize: 20,
+      fontSize: 20.sp,
       color: AppColors.text1,
       letterSpacing: 0,
     ),
     displaySmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w700,
-      fontSize: 16,
+      fontSize: 16.sp,
       color: AppColors.text,
     ),
     titleMedium: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 16,
+      fontSize: 16.sp,
       color: AppColors.text,
     ),
     titleSmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w700,
-      fontSize: 14,
+      fontSize: 14.sp,
       color: AppColors.text4,
     ),
     bodySmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 12,
+      fontSize: 12.sp,
       color: AppColors.text4,
     ),
     labelSmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 14,
+      fontSize: 14.sp,
       color: AppColors.text,
     ),
     labelMedium: GoogleFonts.schibstedGrotesk(
       fontWeight: FontWeight.w400,
-      fontSize: 14,
+      fontSize: 14.sp,
       color: AppColors.text,
       decoration: TextDecoration.underline,
       decorationColor: AppColors.text,
@@ -48,7 +48,7 @@ ThemeData lightTheme = ThemeData(
     style: TextButton.styleFrom(
       foregroundColor: AppColors.primary,
       textStyle: GoogleFonts.libreBaskerville(
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w400,
       ),
     ),
@@ -62,7 +62,7 @@ ThemeData lightTheme = ThemeData(
       fixedSize: Size.fromWidth(double.infinity),
       textStyle: GoogleFonts.libreBaskerville(
         fontWeight: FontWeight.w400,
-        fontSize: 16,
+        fontSize: 16.sp,
         color: AppColors.text4,
       ),
     ),
@@ -75,11 +75,11 @@ ThemeData lightTheme = ThemeData(
     unselectedItemColor: AppColors.text2,
     selectedLabelStyle: GoogleFonts.roboto(
       fontWeight: FontWeight.w500,
-      fontSize: 12,
+      fontSize: 12.sp,
     ),
     unselectedLabelStyle: GoogleFonts.roboto(
       fontWeight: FontWeight.w500,
-      fontSize: 12,
+      fontSize: 12.sp,
     ),
   ),
   inputDecorationTheme: InputDecorationTheme(
@@ -87,7 +87,7 @@ ThemeData lightTheme = ThemeData(
     fillColor: AppColors.bg2,
     hintStyle: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 14,
+      fontSize: 14.sp,
       color: AppColors.text3,
     ),
     enabledBorder: OutlineInputBorder(
