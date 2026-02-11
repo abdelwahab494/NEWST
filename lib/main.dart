@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
           locale: DevicePreview.locale(context),
           builder: DevicePreview.appBuilder,
           theme: lightTheme,
-          home: LoginScreen(),
+          home: SplashScreen(),
         );
       },
     );

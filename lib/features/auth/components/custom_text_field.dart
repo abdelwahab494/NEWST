@@ -38,9 +38,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(widget.title, style: AppFonts.time16regular(context)),
+        Text(
+          widget.title,
+          style: AppFonts.time16regular(context).copyWith(color: Colors.white),
+        ),
         Gap(8),
         TextFormField(
+          
           controller: widget.controller,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) => widget.validator(value),
