@@ -1,3 +1,6 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
 import 'package:newst/imports.dart';
 
 class RootController extends ChangeNotifier {
@@ -17,5 +20,37 @@ class RootController extends ChangeNotifier {
   set currentIndex(int value) {
     _currentIndex = value;
     notifyListeners();
+  }
+}
+
+class RootState extends Equatable {
+  final int currentIndex;
+
+  const RootState({required this.currentIndex});
+
+  bool isSelectedScreen(int index) => currentIndex == index;
+
+  RootState copyWith({int? currentIndex}) {
+    return RootState(currentIndex: currentIndex ?? this.currentIndex);
+  }
+
+  @override
+  List<Object?> get props => [currentIndex];
+}
+
+class RootCubit extends Cubit<RootState> {
+  RootCubit() : super(RootState(currentIndex: 0));
+
+  final List<Widget> screens = [
+    HomeScreen(),
+    SearchScreen(),
+    BookmarkScreen(),
+    ProfileScreen(),
+  ];
+
+  Widget get currentScreen => screens[state.currentIndex];
+
+  void changeIndex(int index) {
+    emit(state.copyWith(currentIndex: index));
   }
 }

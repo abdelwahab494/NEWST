@@ -19,7 +19,7 @@ class CategoriesScreen extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             NormalSliverAppbar(title: "Categories"),
-            SliverGap(20),
+            SliverGap(AppSizes.h20),
             THCategoriesListView(showTitle: false),
             THSection(),
           ],

@@ -7,38 +7,38 @@ ThemeData lightTheme = ThemeData(
   textTheme: TextTheme(
     displayMedium: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.bold,
-      fontSize: 20.sp,
+      fontSize: AppSizes.sp20,
       color: AppColors.text1,
       letterSpacing: 0,
     ),
     displaySmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w700,
-      fontSize: 16.sp,
+      fontSize: AppSizes.sp16,
       color: AppColors.text,
     ),
     titleMedium: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 16.sp,
+      fontSize: AppSizes.sp16,
       color: AppColors.text,
     ),
     titleSmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w700,
-      fontSize: 14.sp,
+      fontSize: AppSizes.sp14,
       color: AppColors.text4,
     ),
     bodySmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 12.sp,
+      fontSize: AppSizes.sp12,
       color: AppColors.text4,
     ),
     labelSmall: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 14.sp,
+      fontSize: AppSizes.sp14,
       color: AppColors.text,
     ),
     labelMedium: GoogleFonts.schibstedGrotesk(
       fontWeight: FontWeight.w400,
-      fontSize: 14.sp,
+      fontSize: AppSizes.sp14,
       color: AppColors.text,
       decoration: TextDecoration.underline,
       decorationColor: AppColors.text,
@@ -48,7 +48,7 @@ ThemeData lightTheme = ThemeData(
     style: TextButton.styleFrom(
       foregroundColor: AppColors.primary,
       textStyle: GoogleFonts.libreBaskerville(
-        fontSize: 16.sp,
+        fontSize: AppSizes.sp16,
         fontWeight: FontWeight.w400,
       ),
     ),
@@ -57,12 +57,12 @@ ThemeData lightTheme = ThemeData(
     style: FilledButton.styleFrom(
       backgroundColor: AppColors.primary,
       foregroundColor: AppColors.text4,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      padding:  EdgeInsets.symmetric(horizontal: AppSizes.w24, vertical:AppSizes.h12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.r6)),
       fixedSize: Size.fromWidth(double.infinity),
       textStyle: GoogleFonts.libreBaskerville(
         fontWeight: FontWeight.w400,
-        fontSize: 16.sp,
+        fontSize: AppSizes.sp16,
         color: AppColors.text4,
       ),
     ),
@@ -75,11 +75,11 @@ ThemeData lightTheme = ThemeData(
     unselectedItemColor: AppColors.text2,
     selectedLabelStyle: GoogleFonts.roboto(
       fontWeight: FontWeight.w500,
-      fontSize: 12.sp,
+      fontSize: AppSizes.sp12,
     ),
     unselectedLabelStyle: GoogleFonts.roboto(
       fontWeight: FontWeight.w500,
-      fontSize: 12.sp,
+      fontSize: AppSizes.sp12,
     ),
   ),
   inputDecorationTheme: InputDecorationTheme(
@@ -87,16 +87,16 @@ ThemeData lightTheme = ThemeData(
     fillColor: AppColors.bg2,
     hintStyle: GoogleFonts.libreBaskerville(
       fontWeight: FontWeight.w400,
-      fontSize: 14.sp,
+      fontSize: AppSizes.sp14,
       color: AppColors.text3,
     ),
     enabledBorder: OutlineInputBorder(
       borderSide: BorderSide.none,
-      borderRadius: BorderRadius.circular(3),
+      borderRadius: BorderRadius.circular(AppSizes.r3),
     ),
     focusedBorder: OutlineInputBorder(
       borderSide: BorderSide.none,
-      borderRadius: BorderRadius.circular(3),
+      borderRadius: BorderRadius.circular(AppSizes.r3),
     ),
     errorStyle: TextStyle(fontWeight: FontWeight.w700),
   ),

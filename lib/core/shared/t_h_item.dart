@@ -11,10 +11,10 @@ class THItem extends StatelessWidget {
         spacing: 8,
         children: [
           SizedBox(
-            width: 142.w,
-            height: 85.h,
+            width: AppSizes.w142,
+            height:AppSizes.h85,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(AppSizes.r4),
               child: CustomCachedNetworkImage(imageUrl: article.urlToImage),
             ),
           ),
@@ -30,7 +30,7 @@ class THItem extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppFonts.time16regular(
                       context,
-                    ).copyWith(fontSize: 14.sp, fontWeight: FontWeight.w600),
+                    ).copyWith(fontSize: AppSizes.sp14, fontWeight: FontWeight.w600),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -52,7 +52,7 @@ class THItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.time12regular(
                             context,
-                          ).copyWith(fontSize: 10.sp, color: AppColors.text1),
+                          ).copyWith(fontSize: AppSizes.sp10, color: AppColors.text1),
                         ),
                       ),
                       Flexible(

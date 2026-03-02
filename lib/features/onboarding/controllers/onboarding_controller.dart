@@ -1,3 +1,5 @@
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
 import 'package:newst/imports.dart';
 
 class OnboardingController extends ChangeNotifier {
@@ -27,6 +29,59 @@ class OnboardingController extends ChangeNotifier {
     } else {
       pageController.nextPage(
         duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+}
+
+
+class OnboardingState extends Equatable {
+  final int currentIndex;
+
+  const OnboardingState({
+    required this.currentIndex,
+  });
+
+  bool get isLastPage => currentIndex == 2;
+
+  OnboardingState copyWith({
+    int? currentIndex,
+  }) {
+    return OnboardingState(
+      currentIndex: currentIndex ?? this.currentIndex,
+    );
+  }
+
+  @override
+  List<Object?> get props => [currentIndex];
+}
+
+class OnboardingCubit extends Cubit<OnboardingState> {
+  OnboardingCubit() : super(const OnboardingState(currentIndex: 0));
+
+  void changeIndex(int index) {
+    emit(state.copyWith(currentIndex: index));
+  }
+
+  Future<void> navigation({
+    required PageController pageController,
+    required BuildContext context,
+    bool isSkip = false,
+  }) async {
+    final bool isLoginBool = AuthHelper.getLoginBool();
+
+    if (state.isLastPage || isSkip) {
+      await OnboardingHelper.setOnboardingBool(true);
+
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
+        ),
+      );
+    } else {
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     }

@@ -69,19 +69,19 @@ class OnboardingScreen extends StatelessWidget {
                       final OnboardingModel screen = screens[index];
                       return Column(
                         children: [
-                          Gap(30),
+                          Gap(AppSizes.h30),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(screen.image),
-                              Gap(24),
+                              Gap(AppSizes.h24),
                               Text(
                                 screen.title,
                                 style: AppFonts.time20bold(
                                   context,
                                 ).copyWith(color: AppColors.text2),
                               ),
-                              Gap(12),
+                              Gap(AppSizes.h12),
                               Text(
                                 screen.description,
                                 style: AppFonts.time16regular(
@@ -111,7 +111,7 @@ class OnboardingScreen extends StatelessWidget {
             ),
           ),
           bottomNavigationBar: Padding(
-            padding: EdgeInsetsGeometry.fromLTRB(16, 5, 16, 35),
+            padding: EdgeInsetsGeometry.fromLTRB(AppSizes.w16, AppSizes.h5, AppSizes.w16, AppSizes.h35),
             child: Consumer<OnboardingController>(
               builder: (context, p, child) {
                 return FilledButton(

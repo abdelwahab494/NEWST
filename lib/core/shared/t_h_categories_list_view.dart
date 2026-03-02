@@ -26,13 +26,13 @@ class THCategoriesListView extends StatelessWidget {
                   ),
                 ),
               SizedBox(
-                height: 30.h  ,
+                height: AppSizes.h30,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: p.categories.length,
-                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
                   separatorBuilder: (BuildContext context, int index) =>
-                      Gap(12),
+                      Gap(AppSizes.h12),
                   itemBuilder: (BuildContext context, int index) {
                     final String category = p.categories[index];
                     final bool isSelected = p.selectedCategory == category;
@@ -40,7 +40,7 @@ class THCategoriesListView extends StatelessWidget {
                       onTap: () => p.selectedCategory = category,
                       child: IntrinsicWidth(
                         child: Column(
-                          spacing: 4,
+                          spacing:AppSizes.h4,
                           children: [
                             Text(
                               category[0].toUpperCase() + category.substring(1),
@@ -48,12 +48,12 @@ class THCategoriesListView extends StatelessWidget {
                                 color: isSelected
                                     ? Theme.of(context).primaryColor
                                     : null,
-                                fontSize: 14.sp,
+                                fontSize: AppSizes.sp14,
                               ),
                             ),
                             if (isSelected)
                               Container(
-                                height: 2.h,
+                                height: AppSizes.h2,
                                 color: Theme.of(context).primaryColor,
                               ),
                           ],

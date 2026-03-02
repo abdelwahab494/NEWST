@@ -1,3 +1,1 @@
-enum FormatDateEnum {
-  dateOnly, dateTime, difference
-}
+enum FormatDateEnum { dateOnly, dateTime, difference }

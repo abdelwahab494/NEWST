@@ -30,7 +30,7 @@ class ApiService {
   //   });
   // }
 
-  Future<NewsModel>   get({
+  Future<NewsModel> get({
     required String endPoint,
     String? q,
     Map<String, dynamic>? params,

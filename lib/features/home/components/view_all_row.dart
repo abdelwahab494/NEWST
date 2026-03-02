@@ -14,7 +14,7 @@ class ViewAllRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      padding:  EdgeInsets.symmetric(horizontal: AppSizes.w16, vertical:AppSizes.h16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

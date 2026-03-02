@@ -7,7 +7,7 @@ class THSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 16),
+      padding: EdgeInsetsGeometry.symmetric(horizontal: AppSizes.w16, vertical: AppSizes.h16),
       sliver: Consumer<HomeController>(
         builder: (context, p, child) {
           switch (p.topHeadlinesStatus) {
@@ -16,7 +16,7 @@ class THSection extends StatelessWidget {
             case RequestStatusEnum.loaded:
               return SliverList.separated(
                 itemCount: p.topHeadlines.take(10).length,
-                separatorBuilder: (context, index) => Gap(12),
+                separatorBuilder: (context, index) => Gap(AppSizes.h12),
                 itemBuilder: (context, index) {
                   final ArticleModel article = p.topHeadlines[index];
                   return THItem(article: article);

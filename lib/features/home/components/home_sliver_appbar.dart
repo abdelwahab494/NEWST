@@ -13,11 +13,11 @@ class HomeSliverAppbar extends StatelessWidget {
       pinned: true,
       floating: true,
       snap: true,
-      expandedHeight: 310.h,
-      collapsedHeight: 160.h,
+      expandedHeight: AppSizes.h310,
+      collapsedHeight: AppSizes.h160,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
-          height: 250.h,
+          height: AppSizes.h250,
           color: AppColors.bg1,
           child: Stack(
             clipBehavior: Clip.none,
@@ -26,9 +26,9 @@ class HomeSliverAppbar extends StatelessWidget {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Gap(50),
+                  Gap(AppSizes.h50),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 120),
+                    padding: EdgeInsets.symmetric(horizontal: AppSizes.w120),
                     child: Image.asset(AppImages.logo),
                   ),
                   ViewAllRow(
@@ -42,8 +42,8 @@ class HomeSliverAppbar extends StatelessWidget {
           ),
         ),
         expandedTitleScale: 1.2,
-        titlePadding: EdgeInsets.only(bottom: 10),
-        title: SizedBox(height: 140.h, child: EverythingListView()),
+        titlePadding: EdgeInsets.only(bottom: AppSizes.h10),
+        title: SizedBox(height: AppSizes.h140, child: EverythingListView()),
       ),
     );
   }

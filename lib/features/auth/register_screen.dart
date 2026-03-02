@@ -1,3 +1,4 @@
+import 'package:newst/core/shared/validators.dart';
 import 'package:newst/imports.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -31,7 +32,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Container(
             width: size.width,
             height: size.height,
-            padding: EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(AppImages.background),
@@ -45,41 +46,43 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
+                    padding: EdgeInsets.fromLTRB(
+                      AppSizes.w40,
+                      AppSizes.h0,
+                      AppSizes.w40,
+                      AppSizes.h24,
+                    ),
                     child: Image.asset(AppImages.logo),
                   ),
                   Text("Welcome to Newst", style: AppFonts.time20bold(context)),
-                  Gap(16),
+                  Gap(AppSizes.h16),
                   CustomTextField(
                     controller: _emailC,
-                    validator: (value) =>
-                        context.read<AuthController>().emailValidator(value),
+                    validator: (value) => Validators.emailValidator(value),
                     hint: "Enter your email",
                     title: "Email",
                   ),
-                  Gap(12),
+                  Gap(AppSizes.h12),
                   CustomTextField(
                     controller: _passwordC,
-                    validator: (value) =>
-                        context.read<AuthController>().passwordValidator(value),
+                    validator: (value) => Validators.passwordValidator(value),
                     hint: "Enter your password",
                     title: "Password",
                     fieldType: FieldTypeEnum.password,
                   ),
-                  Gap(12),
+                  Gap(AppSizes.h12),
                   CustomTextField(
                     controller: _confirmPasswordC,
-                    validator: (value) =>
-                        context.read<AuthController>().confirmPasswordValidator(
-                          value,
-                          password: _passwordC.text.trim(),
-                          confirmPassword: _confirmPasswordC.text.trim(),
-                        ),
+                    validator: (value) => Validators.confirmPasswordValidator(
+                      value,
+                      password: _passwordC.text.trim(),
+                      confirmPassword: _confirmPasswordC.text.trim(),
+                    ),
                     hint: "Confirm your password",
                     title: "Confirm Password",
                     fieldType: FieldTypeEnum.password,
                   ),
-                  Gap(20),
+                  Gap(AppSizes.h20),
                   FilledButton(
                     onPressed: () => context.read<AuthController>().signUp(
                       context: context,
@@ -89,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     child: Text("Sign Up"),
                   ),
-                  Gap(24),
+                  Gap(AppSizes.h24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

@@ -1,3 +1,4 @@
+import 'package:newst/core/shared/validators.dart';
 import 'package:newst/imports.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -32,47 +33,48 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Container(
                 width: size.width,
                 height: size.height,
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                // decoration: BoxDecoration(
-                //   image: DecorationImage(
-                //     image: AssetImage(AppImages.background),
-                //     fit: BoxFit.fill,
-                //   ),
-                // ),
+                padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(AppImages.background),
+                    fit: BoxFit.fill,
+                  ),
+                ),
                 child: Form(
                   key: _formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Padding(
-                      //   padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
-                      //   child: Image.asset(AppImages.logo),
-                      // ),
-                      // Text(
-                      //   "Welcome to Newst",
-                      //   style: AppFonts.time20bold(context),
-                      // ),
-                      // Gap(16),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          AppSizes.w40,
+                          AppSizes.h0,
+                          AppSizes.w40,
+                          AppSizes.h24,
+                        ),
+                        child: Image.asset(AppImages.logo),
+                      ),
+                      Text(
+                        "Welcome to Newst",
+                        style: AppFonts.time20bold(context),
+                      ),
+                      Gap(AppSizes.h16),
                       CustomTextField(
                         controller: _emailC,
-                        validator: (value) => context
-                            .read<AuthController>()
-                            .emailValidator(value),
+                        validator: (value) => Validators.emailValidator(value),
                         hint: "Enter your email",
                         title: "Email",
                       ),
-                      Gap(12),
+                      Gap(AppSizes.h12),
                       CustomTextField(
                         controller: _passwordC,
-                        validator: (value) => context
-                            .read<AuthController>()
-                            .passwordValidator(value),
+                        validator: (value) => Validators.passwordValidator(value),
                         hint: "Enter your password",
                         title: "Password",
                         fieldType: FieldTypeEnum.password,
                       ),
-                      Gap(20),
+                      Gap(AppSizes.h20),
                       FilledButton(
                         onPressed: () => context.read<AuthController>().signIn(
                           context: context,
@@ -82,29 +84,29 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         child: Text("Sign In"),
                       ),
-                      // Gap(24),
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.center,
-                      //   children: [
-                      //     Text(
-                      //       "Don’t have an account ?",
-                      //       style: AppFonts.time14regular(context),
-                      //     ),
-                      //     TextButton(
-                      //       onPressed: () {
-                      //         Navigator.of(context).push(
-                      //           MaterialPageRoute(
-                      //             builder: (c) => ChangeNotifierProvider.value(
-                      //               value: AuthController(),
-                      //               child: RegisterScreen(),
-                      //             ),
-                      //           ),
-                      //         );
-                      //       },
-                      //       child: Text("Sign Up"),
-                      //     ),
-                      //   ],
-                      // ),
+                      Gap(24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Don’t have an account ?",
+                            style: AppFonts.time14regular(context),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (c) => ChangeNotifierProvider.value(
+                                    value: AuthController(),
+                                    child: RegisterScreen(),
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Text("Sign Up"),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

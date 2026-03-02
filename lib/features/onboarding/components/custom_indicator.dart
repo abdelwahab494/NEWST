@@ -21,12 +21,12 @@ class CustomIndicator extends StatelessWidget {
 
           return AnimatedContainer(
             duration: const Duration(milliseconds: 300),
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            height: 8.h,
-            width: isActive ? 24.w : 8.w,
+            margin: EdgeInsets.symmetric(horizontal: AppSizes.w4),
+            height: AppSizes.h8,
+            width: isActive ? AppSizes.w24 : AppSizes.w8,
             decoration: BoxDecoration(
               color: isActive ? AppColors.primary : AppColors.text3,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AppSizes.r20),
             ),
           );
         }),

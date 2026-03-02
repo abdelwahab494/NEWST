@@ -13,7 +13,7 @@ class NormalSliverAppbar extends StatelessWidget {
         onPressed: () => Navigator.of(context).pop(),
         icon: Icon(Icons.arrow_back_ios_new),
       ),
-      toolbarHeight: 60.h,
+      toolbarHeight: AppSizes.h60,
     );
   }
 }

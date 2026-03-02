@@ -16,21 +16,21 @@ class EverythingListView extends StatelessWidget {
                 highlightColor: Colors.white,
               ),
               child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                separatorBuilder: (context, index) => Gap(12),
+                padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
+                separatorBuilder: (context, index) => Gap(AppSizes.h12),
                 scrollDirection: Axis.horizontal,
                 itemCount: 5,
                 itemBuilder: (context, index) {
                   return Container(
-                    width: 205.w,
-                    height: 110.h,
+                    width: AppSizes.w205,
+                    height: AppSizes.h110,
                     decoration: BoxDecoration(
-                      border: Border.all(width: 1.w, color: AppColors.bg2),
-                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(width: AppSizes.w1, color: AppColors.bg2),
+                      borderRadius: BorderRadius.circular(AppSizes.r8),
                       color: AppColors.text1,
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(8),
+                      borderRadius: BorderRadiusGeometry.circular(AppSizes.r8),
                       child: Stack(
                         alignment: Alignment.bottomLeft,
                         children: [
@@ -47,7 +47,7 @@ class EverythingListView extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            height: 100.h,
+                            height:AppSizes.h100,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.bottomCenter,
@@ -61,9 +61,9 @@ class EverythingListView extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                            bottom: 12,
-                            left: 12,
-                            right: 12,
+                            bottom:AppSizes.h12,
+                            left: AppSizes.w12,
+                            right: AppSizes.w12,
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,11 +75,11 @@ class EverythingListView extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: GoogleFonts.schibstedGrotesk(
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 15.sp,
+                                    fontSize: AppSizes.sp15,
                                     color: AppColors.text4,
                                   ),
                                 ),
-                                Gap(6),
+                                Gap(AppSizes.h6),
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -99,7 +99,7 @@ class EverythingListView extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: AppFonts.time12regular(
                                           context,
-                                        ).copyWith(fontSize: 10.sp),
+                                        ).copyWith(fontSize: AppSizes.sp10),
                                       ),
                                     ),
                                   ],
@@ -116,22 +116,22 @@ class EverythingListView extends StatelessWidget {
             );
           case RequestStatusEnum.loaded:
             return ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              separatorBuilder: (context, index) => Gap(12),
+              padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
+              separatorBuilder: (context, index) => Gap(AppSizes.h12),
               scrollDirection: Axis.horizontal,
               itemCount: p.everything.take(10).length,
               itemBuilder: (context, index) {
                 final ArticleModel artical = p.everything[index];
                 return Container(
-                  width: 205.w,
-                  height: 110.h,
+                  width: AppSizes.w205,
+                  height: AppSizes.h110,
                   decoration: BoxDecoration(
-                    border: Border.all(width: 1.w, color: AppColors.bg2),
-                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(width: AppSizes.w1, color: AppColors.bg2),
+                    borderRadius: BorderRadius.circular(AppSizes.r8),
                     color: AppColors.text1,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(8),
+                    borderRadius: BorderRadiusGeometry.circular(AppSizes.r8),
                     child: Stack(
                       alignment: Alignment.bottomLeft,
                       children: [
@@ -141,7 +141,7 @@ class EverythingListView extends StatelessWidget {
                           ),
                         ),
                         Container(
-                          height: 100.h,
+                          height: AppSizes.h100,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.bottomCenter,
@@ -155,9 +155,9 @@ class EverythingListView extends StatelessWidget {
                           ),
                         ),
                         Positioned(
-                          bottom: 12,
-                          left: 12,
-                          right: 12,
+                          bottom: AppSizes.h12,
+                          left:AppSizes.w12,
+                          right:AppSizes.w12,
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +169,7 @@ class EverythingListView extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.schibstedGrotesk(
                                   fontWeight: FontWeight.w700,
-                                  fontSize: 15.sp,
+                                  fontSize: AppSizes.sp15,
                                   color: AppColors.text4,
                                 ),
                               ),
@@ -193,7 +193,7 @@ class EverythingListView extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                       style: AppFonts.time12regular(
                                         context,
-                                      ).copyWith(fontSize: 10.sp),
+                                      ).copyWith(fontSize: AppSizes.sp10),
                                     ),
                                   ),
                                 ],
