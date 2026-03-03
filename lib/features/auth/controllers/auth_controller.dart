@@ -1,6 +1,6 @@
 import 'package:newst/imports.dart';
 
-class AuthController extends ChangeNotifier {
+class AuthController extends ChangeNotifier with NotifyListnersMixin{
   Future<void> signIn({
     required BuildContext context,
     required GlobalKey<FormState> formKey,

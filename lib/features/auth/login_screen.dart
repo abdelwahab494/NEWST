@@ -1,4 +1,3 @@
-import 'package:newst/core/shared/validators.dart';
 import 'package:newst/imports.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -8,18 +7,8 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailC = TextEditingController();
-  final TextEditingController _passwordC = TextEditingController();
-
-  @override
-  void dispose() {
-    super.dispose();
-    _emailC.dispose();
-    _passwordC.dispose();
-  }
-
+class _LoginScreenState extends State<LoginScreen>
+    with ValidationMixin, FormHelperMixin {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
@@ -36,12 +25,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(AppImages.background),
+                    image: AssetImage(AppAssets.onboardingBackground),
                     fit: BoxFit.fill,
                   ),
                 ),
                 child: Form(
-                  key: _formKey,
+                  key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           AppSizes.w40,
                           AppSizes.h24,
                         ),
-                        child: Image.asset(AppImages.logo),
+                        child: Image.asset(AppAssets.splashLogo),
                       ),
                       Text(
                         "Welcome to Newst",
@@ -61,15 +50,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       Gap(AppSizes.h16),
                       CustomTextField(
-                        controller: _emailC,
-                        validator: (value) => Validators.emailValidator(value),
+                        controller: emailC,
+                        validator: (value) => emailValidator(value),
                         hint: "Enter your email",
                         title: "Email",
                       ),
                       Gap(AppSizes.h12),
                       CustomTextField(
-                        controller: _passwordC,
-                        validator: (value) => Validators.passwordValidator(value),
+                        controller: passwordC,
+                        validator: (value) => passwordValidator(value),
                         hint: "Enter your password",
                         title: "Password",
                         fieldType: FieldTypeEnum.password,
@@ -78,9 +67,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       FilledButton(
                         onPressed: () => context.read<AuthController>().signIn(
                           context: context,
-                          formKey: _formKey,
-                          email: _emailC.text.trim(),
-                          password: _passwordC.text.trim(),
+                          formKey: formKey,
+                          email: emailC.text.trim(),
+                          password: passwordC.text.trim(),
                         ),
                         child: Text("Sign In"),
                       ),

@@ -1,4 +1,3 @@
-import 'package:newst/core/shared/normal_sliver_appbar.dart';
 import 'package:newst/imports.dart';
 
 class CategoriesScreen extends StatelessWidget {

@@ -29,7 +29,7 @@ class CustomCachedNetworkImage extends StatelessWidget {
                 : SizedBox.expand(),
           ),
       errorWidget: (context, url, error) =>
-          errorWidget ?? Image.asset(AppImages.placeholder, fit: BoxFit.cover),
+          errorWidget ?? Image.asset(AppAssets.homePlaceholder, fit: BoxFit.cover),
     );
   }
 }

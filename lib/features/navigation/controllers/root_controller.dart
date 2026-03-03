@@ -3,7 +3,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:newst/imports.dart';
 
-class RootController extends ChangeNotifier {
+class RootController extends ChangeNotifier with NotifyListnersMixin {
   int _currentIndex = 0;
   final List<Widget> _screens = [
     HomeScreen(),

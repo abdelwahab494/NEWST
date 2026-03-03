@@ -1,6 +1,8 @@
 import 'package:newst/imports.dart';
 
 class AppFonts {
+  AppFonts._();
+
   static TextStyle time20bold(BuildContext context) =>
       Theme.of(context).textTheme.displayMedium!;
 

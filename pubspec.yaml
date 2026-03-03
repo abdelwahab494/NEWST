@@ -27,6 +27,9 @@ dependencies:
   equatable: ^2.0.8
   bloc: ^9.2.0
   flutter_bloc: ^9.1.1
+  image_picker: ^1.2.1
+  path_provider: ^2.1.5
+  avatar_glow: ^3.0.1
   
 dev_dependencies:
   flutter_test:
@@ -50,3 +53,11 @@ flutter:
   #       - asset: fonts/Schyler-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
+
+flutter_assets:
+  assets_path: assets
+  output_path: lib/core/res/
+  filename: app_assets.dart
+  field_prefix:
+  classname: AppAssets
+  ignore_comments: true

@@ -6,7 +6,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<HomeController>(
-      create: (BuildContext context) => HomeController(),
+      create: (BuildContext context) =>
+          HomeController(NewsRepoImp(ApiServiceImp())),
       builder: (context, child) {
         return Scaffold(
           body: RefreshIndicator(

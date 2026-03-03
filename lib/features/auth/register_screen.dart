@@ -1,4 +1,3 @@
-import 'package:newst/core/shared/validators.dart';
 import 'package:newst/imports.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -8,20 +7,8 @@ class RegisterScreen extends StatefulWidget {
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailC = TextEditingController();
-  final TextEditingController _passwordC = TextEditingController();
-  final TextEditingController _confirmPasswordC = TextEditingController();
-
-  @override
-  void dispose() {
-    super.dispose();
-    _emailC.dispose();
-    _passwordC.dispose();
-    _confirmPasswordC.dispose();
-  }
-
+class _RegisterScreenState extends State<RegisterScreen>
+    with ValidationMixin, FormHelperMixin {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
@@ -35,12 +22,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
             padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(AppImages.background),
+                image: AssetImage(AppAssets.onboardingBackground),
                 fit: BoxFit.fill,
               ),
             ),
             child: Form(
-              key: _formKey,
+              key: formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,31 +39,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       AppSizes.w40,
                       AppSizes.h24,
                     ),
-                    child: Image.asset(AppImages.logo),
+                    child: Image.asset(AppAssets.splashLogo),
                   ),
                   Text("Welcome to Newst", style: AppFonts.time20bold(context)),
                   Gap(AppSizes.h16),
                   CustomTextField(
-                    controller: _emailC,
-                    validator: (value) => Validators.emailValidator(value),
+                    controller: emailC,
+                    validator: (value) => emailValidator(value),
                     hint: "Enter your email",
                     title: "Email",
                   ),
                   Gap(AppSizes.h12),
                   CustomTextField(
-                    controller: _passwordC,
-                    validator: (value) => Validators.passwordValidator(value),
+                    controller: passwordC,
+                    validator: (value) => passwordValidator(value),
                     hint: "Enter your password",
                     title: "Password",
                     fieldType: FieldTypeEnum.password,
                   ),
                   Gap(AppSizes.h12),
                   CustomTextField(
-                    controller: _confirmPasswordC,
-                    validator: (value) => Validators.confirmPasswordValidator(
+                    controller: confirmPasswordC,
+                    validator: (value) => confirmPasswordValidator(
                       value,
-                      password: _passwordC.text.trim(),
-                      confirmPassword: _confirmPasswordC.text.trim(),
+                      password: passwordC.text.trim(),
+                      confirmPassword: confirmPasswordC.text.trim(),
                     ),
                     hint: "Confirm your password",
                     title: "Confirm Password",
@@ -86,9 +73,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   FilledButton(
                     onPressed: () => context.read<AuthController>().signUp(
                       context: context,
-                      formKey: _formKey,
-                      email: _emailC.text.trim(),
-                      password: _passwordC.text.trim(),
+                      formKey: formKey,
+                      email: emailC.text.trim(),
+                      password: passwordC.text.trim(),
                     ),
                     child: Text("Sign Up"),
                   ),

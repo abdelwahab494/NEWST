@@ -1,5 +1,5 @@
-class Validators {
-  static String? emailValidator(String? value) {
+mixin ValidationMixin {
+  String? emailValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return "Please Enter Your Email.";
     }
@@ -9,7 +9,7 @@ class Validators {
     return null;
   }
 
-  static String? passwordValidator(String? value) {
+  String? passwordValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return "Please Enter Your Password.";
     }
@@ -19,7 +19,7 @@ class Validators {
     return null;
   }
 
-  static String? confirmPasswordValidator(
+  String? confirmPasswordValidator(
     String? value, {
     required String? password,
     required String? confirmPassword,

@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:newst/imports.dart';
 
-class OnboardingController extends ChangeNotifier {
+class OnboardingController extends ChangeNotifier with NotifyListnersMixin{
   int _currentIndex = 0;
 
   int get currentIndex => _currentIndex;
@@ -35,22 +35,15 @@ class OnboardingController extends ChangeNotifier {
   }
 }
 
-
 class OnboardingState extends Equatable {
   final int currentIndex;
 
-  const OnboardingState({
-    required this.currentIndex,
-  });
+  const OnboardingState({required this.currentIndex});
 
   bool get isLastPage => currentIndex == 2;
 
-  OnboardingState copyWith({
-    int? currentIndex,
-  }) {
-    return OnboardingState(
-      currentIndex: currentIndex ?? this.currentIndex,
-    );
+  OnboardingState copyWith({int? currentIndex}) {
+    return OnboardingState(currentIndex: currentIndex ?? this.currentIndex);
   }
 
   @override
@@ -74,11 +67,13 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     if (state.isLastPage || isSkip) {
       await OnboardingHelper.setOnboardingBool(true);
 
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
-        ),
-      );
+      if (context.mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
+          ),
+        );
+      }
     } else {
       pageController.nextPage(
         duration: const Duration(milliseconds: 300),

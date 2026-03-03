@@ -36,11 +36,11 @@ class EverythingListView extends StatelessWidget {
                         children: [
                           Positioned.fill(
                             child: Image.asset(
-                              AppImages.placeholder,
+                              AppAssets.homePlaceholder,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
                                 return Image.asset(
-                                  AppImages.placeholder,
+                                  AppAssets.homePlaceholder,
                                   fit: BoxFit.cover,
                                 );
                               },

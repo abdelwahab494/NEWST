@@ -6,19 +6,19 @@ class OnboardingScreen extends StatelessWidget {
   final PageController pageController = PageController();
   final List<OnboardingModel> screens = [
     OnboardingModel(
-      image: AppImages.onboarding1,
+      image: AppAssets.onboardingOnboarding1,
       title: "Trending News",
       description:
           "Stay in the loop with the biggest breaking stories in a stunning visual slider. Just swipe to explore what's trending right now!",
     ),
     OnboardingModel(
-      image: AppImages.onboarding2,
+      image: AppAssets.onboardingOnboarding2,
       title: "Pick What You Love",
       description:
           "No more endless scrolling! Tap into your favorite topics like Tech, Politics, or Sports and get personalized news in seconds",
     ),
     OnboardingModel(
-      image: AppImages.onboarding3,
+      image: AppAssets.onboardingOnboarding3,
       title: "Save It. Read It Later. Stay Smart.",
       description:
           "Found something interesting? Tap the bookmark and come back to it anytime. Never lose a great read again!",
@@ -33,6 +33,7 @@ class OnboardingScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             backgroundColor: AppColors.bg1,
+            toolbarHeight: AppSizes.h60,
             actions: [
               Consumer<OnboardingController>(
                 builder: (context, p, child) {
@@ -45,9 +46,7 @@ class OnboardingScreen extends StatelessWidget {
                       context: context,
                       isSkip: true,
                     ),
-                    child: Text(
-                      "Skip",
-                    ),
+                    child: Text("Skip"),
                   );
                 },
               ),
@@ -111,7 +110,12 @@ class OnboardingScreen extends StatelessWidget {
             ),
           ),
           bottomNavigationBar: Padding(
-            padding: EdgeInsetsGeometry.fromLTRB(AppSizes.w16, AppSizes.h5, AppSizes.w16, AppSizes.h35),
+            padding: EdgeInsetsGeometry.fromLTRB(
+              AppSizes.w16,
+              AppSizes.h5,
+              AppSizes.w16,
+              AppSizes.h35,
+            ),
             child: Consumer<OnboardingController>(
               builder: (context, p, child) {
                 return FilledButton(

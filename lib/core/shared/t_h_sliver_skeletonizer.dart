@@ -25,7 +25,7 @@ class THSliverSkeletonizer extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(AppSizes.r4),
                     image: DecorationImage(
-                      image: AssetImage(AppImages.placeholder),
+                      image: AssetImage(AppAssets.homePlaceholder),
                       fit: BoxFit.cover,
                     ),
                   ),

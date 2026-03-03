@@ -22,14 +22,14 @@ class HomeSliverAppbar extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Image.asset(AppImages.appbarBg),
+              Image.asset(AppAssets.homeAppbarBg),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Gap(AppSizes.h50),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: AppSizes.w120),
-                    child: Image.asset(AppImages.logo),
+                    child: Image.asset(AppAssets.splashLogo),
                   ),
                   ViewAllRow(
                     title: "Trending News",

@@ -1,6 +1,6 @@
 import 'package:newst/imports.dart';
 
-class BookmarkController extends ChangeNotifier {
+class BookmarkController extends ChangeNotifier with NotifyListnersMixin{
   final List<ArticleModel> _bookmarks = [];
 
   List<ArticleModel> get bookmart => _bookmarks;

@@ -42,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
         height: size.height,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AppImages.splash),
+            image: AssetImage(AppAssets.splashBg),
             fit: BoxFit.fill,
           ),
         ),

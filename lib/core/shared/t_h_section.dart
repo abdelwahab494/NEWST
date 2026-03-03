@@ -7,7 +7,10 @@ class THSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: AppSizes.w16, vertical: AppSizes.h16),
+      padding: EdgeInsetsGeometry.symmetric(
+        horizontal: AppSizes.w16,
+        vertical: AppSizes.h16,
+      ),
       sliver: Consumer<HomeController>(
         builder: (context, p, child) {
           switch (p.topHeadlinesStatus) {

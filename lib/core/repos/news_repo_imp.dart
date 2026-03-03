@@ -1,0 +1,33 @@
+import 'package:newst/imports.dart';
+
+class NewsRepoImp implements NewsRepo {
+  final ApiService apiService;
+
+  NewsRepoImp(this.apiService);
+
+  @override
+  Future<List<ArticleModel>> getEverything({
+    Map<String, dynamic>? params,
+    String? query
+  }) async {
+    final NewsModel everythingModel = await apiService.get(
+      endPoint: ApiConfigs.everything,
+      params: params ?? {"language": "en"},
+      q: query
+    );
+
+    return everythingModel.articles;
+  }
+
+  @override
+  Future<List<ArticleModel>> getTopHeadlines({
+    Map<String, dynamic>? params,
+  }) async {
+    final NewsModel topHeadlinesModel = await apiService.get(
+      endPoint: ApiConfigs.topHeadlines,
+      params: params ?? {"category": "general"},
+    );
+
+    return topHeadlinesModel.articles;
+  }
+}
