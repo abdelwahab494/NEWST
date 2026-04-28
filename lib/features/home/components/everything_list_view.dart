@@ -25,7 +25,10 @@ class EverythingListView extends StatelessWidget {
                     width: AppSizes.w205,
                     height: AppSizes.h110,
                     decoration: BoxDecoration(
-                      border: Border.all(width: AppSizes.w1, color: AppColors.bg2),
+                      border: Border.all(
+                        width: AppSizes.w1,
+                        color: AppColors.bg2,
+                      ),
                       borderRadius: BorderRadius.circular(AppSizes.r8),
                       color: AppColors.text1,
                     ),
@@ -47,7 +50,7 @@ class EverythingListView extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            height:AppSizes.h100,
+                            height: AppSizes.h100,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.bottomCenter,
@@ -61,7 +64,7 @@ class EverythingListView extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                            bottom:AppSizes.h12,
+                            bottom: AppSizes.h12,
                             left: AppSizes.w12,
                             right: AppSizes.w12,
                             child: Column(
@@ -121,87 +124,97 @@ class EverythingListView extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: p.everything.take(10).length,
               itemBuilder: (context, index) {
-                final ArticleModel artical = p.everything[index];
-                return Container(
-                  width: AppSizes.w205,
-                  height: AppSizes.h110,
-                  decoration: BoxDecoration(
-                    border: Border.all(width: AppSizes.w1, color: AppColors.bg2),
-                    borderRadius: BorderRadius.circular(AppSizes.r8),
-                    color: AppColors.text1,
+                final ArticleModel article = p.everything[index];
+                return GestureDetector(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => NewsDetailsScreen(article: article),
+                    ),
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(AppSizes.r8),
-                    child: Stack(
-                      alignment: Alignment.bottomLeft,
-                      children: [
-                        Positioned.fill(
-                          child: CustomCachedNetworkImage(
-                            imageUrl: artical.urlToImage,
+                  child: Container(
+                    width: AppSizes.w205,
+                    height: AppSizes.h110,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        width: AppSizes.w1,
+                        color: AppColors.bg2,
+                      ),
+                      borderRadius: BorderRadius.circular(AppSizes.r8),
+                      color: AppColors.text1,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(AppSizes.r8),
+                      child: Stack(
+                        alignment: Alignment.bottomLeft,
+                        children: [
+                          Positioned.fill(
+                            child: CustomCachedNetworkImage(
+                              imageUrl: article.urlToImage,
+                            ),
                           ),
-                        ),
-                        Container(
-                          height: AppSizes.h100,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                              colors: [
-                                Colors.black.onOpacity(0.9),
-                                Colors.black.onOpacity(0.6),
-                                Colors.transparent,
+                          Container(
+                            height: AppSizes.h100,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.bottomCenter,
+                                end: Alignment.topCenter,
+                                colors: [
+                                  Colors.black.onOpacity(0.9),
+                                  Colors.black.onOpacity(0.6),
+                                  Colors.transparent,
+                                ],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: AppSizes.h12,
+                            left: AppSizes.w12,
+                            right: AppSizes.w12,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  article.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.schibstedGrotesk(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: AppSizes.sp15,
+                                    color: AppColors.text4,
+                                  ),
+                                ),
+                                Gap(6),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        article.author,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppFonts.time12regular(context),
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        article.publishedAt.formatDate(),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppFonts.time12regular(
+                                          context,
+                                        ).copyWith(fontSize: AppSizes.sp10),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
                           ),
-                        ),
-                        Positioned(
-                          bottom: AppSizes.h12,
-                          left:AppSizes.w12,
-                          right:AppSizes.w12,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                artical.title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.schibstedGrotesk(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: AppSizes.sp15,
-                                  color: AppColors.text4,
-                                ),
-                              ),
-                              Gap(6),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      artical.author,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppFonts.time12regular(context),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      artical.publishedAt.formatDate(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppFonts.time12regular(
-                                        context,
-                                      ).copyWith(fontSize: AppSizes.sp10),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 );

@@ -1,14 +1,13 @@
 import 'package:newst/imports.dart';
 
-class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+class LoginView extends StatefulWidget {
+  const LoginView({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  State<LoginView> createState() => _LoginViewState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen>
-    with ValidationMixin, FormHelperMixin {
+class _LoginViewState extends State<LoginView> with FormHelperMixin {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
@@ -57,41 +56,50 @@ class _RegisterScreenState extends State<RegisterScreen>
                     title: "Password",
                     fieldType: FieldTypeEnum.password,
                   ),
-                  Gap(AppSizes.h12),
-                  CustomTextField(
-                    controller: confirmPasswordC,
-                    validator: (value) => confirmPasswordValidator(
-                      value,
-                      password: passwordC.text.trim(),
-                      confirmPassword: confirmPasswordC.text.trim(),
-                    ),
-                    hint: "Confirm your password",
-                    title: "Confirm Password",
-                    fieldType: FieldTypeEnum.password,
-                  ),
                   Gap(AppSizes.h20),
-                  FilledButton(
-                    onPressed: () => context.read<AuthController>().signUp(
-                      context: context,
-                      formKey: formKey,
-                      email: emailC.text.trim(),
-                      password: passwordC.text.trim(),
-                    ),
-                    child: Text("Sign Up"),
+                  BlocConsumer<AuthCubit, AuthState>(
+                    listener: (context, state) {
+                      if (state is AuthSuccess) {
+                        context.showSuccess(state.message);
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(builder: (_) => RootScreen()),
+                          (route) => false,
+                        );
+                      }
+                      if (state is AuthError && state.message != null) {
+                        context.showError(state.message!);
+                      }
+                    },
+                    builder: (context, state) {
+                      return FilledButton(
+                        onPressed: state is AuthLoading
+                            ? null
+                            : () {
+                                if (!formKey.currentState!.validate()) return;
+                                context.read<AuthCubit>().login(
+                                  email: emailC.text.trim(),
+                                  password: passwordC.text.trim(),
+                                );
+                              },
+                        child: Text("Sign In"),
+                      );
+                    },
                   ),
-                  Gap(AppSizes.h24),
+                  Gap(24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "Have an account ?",
+                        "Don’t have an account ?",
                         style: AppFonts.time14regular(context),
                       ),
                       TextButton(
                         onPressed: () {
-                          Navigator.of(context).pop();
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (c) => SignUpPage()),
+                          );
                         },
-                        child: Text("Sign In"),
+                        child: Text("Sign Up"),
                       ),
                     ],
                   ),

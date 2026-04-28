@@ -1,5 +1,3 @@
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:newst/imports.dart';
 
 class OnboardingController extends ChangeNotifier with NotifyListnersMixin{
@@ -22,7 +20,7 @@ class OnboardingController extends ChangeNotifier with NotifyListnersMixin{
     if (isLastPage || isSkip) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
+          builder: (c) => !isLoginBool ? LoginPage() : RootScreen(),
         ),
       );
       await OnboardingHelper.setOnboardingBool(true);
@@ -70,7 +68,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       if (context.mounted) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (c) => !isLoginBool ? LoginScreen() : RootScreen(),
+            builder: (c) => !isLoginBool ? LoginPage() : RootScreen(),
           ),
         );
       }

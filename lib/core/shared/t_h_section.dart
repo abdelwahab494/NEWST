@@ -22,7 +22,14 @@ class THSection extends StatelessWidget {
                 separatorBuilder: (context, index) => Gap(AppSizes.h12),
                 itemBuilder: (context, index) {
                   final ArticleModel article = p.topHeadlines[index];
-                  return THItem(article: article);
+                  return GestureDetector(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => NewsDetailsScreen(article: article),
+                      ),
+                    ),
+                    child: THItem(article: article),
+                  );
                 },
               );
             case RequestStatusEnum.error:

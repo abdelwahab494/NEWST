@@ -3,26 +3,40 @@ import 'package:newst/imports.dart';
 
 class ProfileController extends ChangeNotifier {
   late String _name;
-  late String _quote;
+  late String _email;
   String? _image;
   final bool _isLoading = true;
-  final TextEditingController _usernameC = TextEditingController();
-  final TextEditingController _quoteC = TextEditingController();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late Country? _country;
 
   String get name => _name;
-  String get quote => _quote;
+  String get email => _email;
   String? get image => _image;
   bool get isLoading => _isLoading;
-  TextEditingController get usernameC => _usernameC;
-  TextEditingController get quoteC => _quoteC;
-  GlobalKey<FormState> get formKey => _formKey;
+  Country? get country => _country;
 
-  @override
-  void dispose() {
-    super.dispose();
-    _usernameC.dispose();
-    _quoteC.dispose();
+  set name(String value) {
+    _name = value;
+    notifyListeners();
+  }
+
+  set email(String value) {
+    _email = value;
+    notifyListeners();
+  }
+
+  Future<void> loadProfileInfo() async {
+    // final user = getIt<UserRepo>();
+    // if (user != null) {
+    //   _name = user.name;
+    //   _email = user.email;
+    //   _image = user.imagePath;
+    //   _country = Country.parse(user.countryName ?? "");
+    // } else {
+    //   _name = "";
+    //   _email = "";
+    //   _image = null;
+    //   _country = null;
+    // }
   }
 
   Future<void> pickImage(BuildContext context, ImageSource source) async {
@@ -74,5 +88,11 @@ class ProfileController extends ChangeNotifier {
       default:
         break;
     }
+  }
+
+  Future<void> selectCountry(Country country) async {
+    _country = country;
+    await ProfileHelper.saveCountry(country);
+    notifyListeners();
   }
 }

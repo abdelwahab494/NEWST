@@ -11,10 +11,9 @@ class ApiServiceImp implements ApiService {
     try {
       var url = Uri.https(ApiConfigs.baseUrl, "v2/$endPoint", {
         "apiKey": ApiConfigs.apiKey,
-        "q": q ?? "news",
+        "q": q ?? "all",
         ...?params,
       });
-      print(url);
       final http.Response response = await http.get(url);
       return NewsModel.fromJson(jsonDecode(response.body));
     } catch (e) {

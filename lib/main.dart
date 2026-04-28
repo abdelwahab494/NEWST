@@ -1,11 +1,23 @@
 import 'package:newst/imports.dart';
+import 'package:newst/core/di/injection_container.dart' as ic;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PrefHelper.init();
-  await ScreenUtil.ensureScreenSize();
+  await HiveHelper.init();
+  await ic.init();
+  await ic.getIt.allReady();
 
-  runApp(MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => ProfileController()..loadProfileInfo(),
+        ),
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -14,7 +26,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: Size(390, 830),
+      designSize: const Size(390, 830),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {

@@ -2,6 +2,7 @@ import 'package:newst/imports.dart';
 
 class AuthHelper {
   static const String isLoginKey = "isLoginKey";
+  static const String userNameKey = "userNameKey";
   static const String userEmailKey = "userEmailKey";
   static const String userPasswordKey = "userPasswordKey";
   static final SharedPreferences _prefs = PrefHelper.prefs;
@@ -17,6 +18,19 @@ class AuthHelper {
 
   static Future<void> removeLoginBool() async {
     await _prefs.remove(isLoginKey);
+  }
+
+  //* User Email
+  static String? getUserName() {
+    return _prefs.getString(userNameKey);
+  }
+
+  static Future<void> setUserName(String name) async {
+    await _prefs.setString(userNameKey, name);
+  }
+
+  static Future<void> removeUserName() async {
+    await _prefs.remove(userNameKey);
   }
 
   //* User Email

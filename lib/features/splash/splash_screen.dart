@@ -23,7 +23,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!onboardingBool) {
       nextScreen = OnboardingScreen();
     } else if (!isLoginBool) {
-      nextScreen = LoginScreen();
+      nextScreen = LoginPage();
     } else {
       nextScreen = RootScreen();
     }

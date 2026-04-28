@@ -1,9 +1,9 @@
 import 'package:newst/imports.dart';
 
-class NewsRepoImp implements NewsRepo {
+class NewsRepoImpl implements NewsRepo {
   final ApiService apiService;
 
-  NewsRepoImp(this.apiService);
+  NewsRepoImpl(this.apiService);
 
   @override
   Future<List<ArticleModel>> getEverything({

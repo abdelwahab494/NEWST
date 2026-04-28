@@ -17,7 +17,7 @@ class THSliverSkeletonizer extends StatelessWidget {
         itemBuilder: (context, index) {
           return IntrinsicHeight(
             child: Row(
-              spacing:AppSizes.w8,
+              spacing: AppSizes.w8,
               children: [
                 Container(
                   width: AppSizes.w142,
@@ -40,9 +40,10 @@ class THSliverSkeletonizer extends StatelessWidget {
                           "I/Choreographer( 6399): Skipped 34 frames!  The application may be doing too much work on its main thread.",
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppFonts.time16regular(
-                            context,
-                          ).copyWith(fontSize: AppSizes.sp14, fontWeight: FontWeight.w600),
+                          style: AppFonts.time16regular(context).copyWith(
+                            fontSize: AppSizes.sp14,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -63,7 +64,7 @@ class THSliverSkeletonizer extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppFonts.time12regular(context).copyWith(
-                                  fontSize:AppSizes.sp10,
+                                  fontSize: AppSizes.sp10,
                                   color: AppColors.text1,
                                 ),
                               ),

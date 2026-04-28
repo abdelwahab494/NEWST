@@ -1,4 +1,3 @@
-import 'package:newst/features/search/controllers/search_f_controller.dart';
 import 'package:newst/imports.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -12,7 +11,7 @@ class _SearchScreenState extends State<SearchScreen> with FormHelperMixin {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => SearchFController(NewsRepoImp(ApiServiceImp())),
+      create: (context) => SearchFController(NewsRepoImpl(ApiServiceImp())),
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
