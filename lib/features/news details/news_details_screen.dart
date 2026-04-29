@@ -1,4 +1,3 @@
-import 'package:newst/core/services/url_service.dart';
 import 'package:newst/imports.dart';
 
 class NewsDetailsScreen extends StatelessWidget {

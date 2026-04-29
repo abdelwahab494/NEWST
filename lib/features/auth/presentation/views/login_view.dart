@@ -62,7 +62,7 @@ class _LoginViewState extends State<LoginView> with FormHelperMixin {
                       if (state is AuthSuccess) {
                         context.showSuccess(state.message);
                         Navigator.of(context).pushAndRemoveUntil(
-                          MaterialPageRoute(builder: (_) => RootScreen()),
+                          MaterialPageRoute(builder: (_) => RootPage()),
                           (route) => false,
                         );
                       }

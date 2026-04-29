@@ -17,7 +17,6 @@ abstract class AuthDatasource {
 }
 
 class AuthHiveDatasource implements AuthDatasource {
-  static const String currentUserKey = "current_user";
   final Box<UserModel> userBox;
   final Box<UserModel> sessionBox;
 
@@ -48,7 +47,7 @@ class AuthHiveDatasource implements AuthDatasource {
   @override
   Future<UserModel?> getCurrentUser() async {
     try {
-      return sessionBox.get(currentUserKey);
+      return sessionBox.get(HiveHelper.currentUserKey);
     } catch (e, s) {
       debugPrint('saveUser ERROR: $e');
       debugPrintStack(stackTrace: s);
@@ -59,7 +58,7 @@ class AuthHiveDatasource implements AuthDatasource {
   @override
   Future<void> loginUser(UserModel user) async {
     try {
-      await sessionBox.put(currentUserKey, user);
+      await sessionBox.put(HiveHelper.currentUserKey, user);
     } catch (e, s) {
       debugPrint('saveUser ERROR: $e');
       debugPrintStack(stackTrace: s);
@@ -70,7 +69,7 @@ class AuthHiveDatasource implements AuthDatasource {
   @override
   Future<void> logoutUser() async {
     try {
-      await sessionBox.delete(currentUserKey);
+      await sessionBox.delete(HiveHelper.currentUserKey);
     } catch (e, s) {
       debugPrint('saveUser ERROR: $e');
       debugPrintStack(stackTrace: s);
