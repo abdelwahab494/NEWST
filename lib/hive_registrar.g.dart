@@ -3,16 +3,22 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
+import 'package:newst/features/articles/data/models/article_model.dart';
+import 'package:newst/features/articles/data/models/source_model.dart';
 import 'package:newst/features/auth/data/models/user_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(ArticleModelAdapter());
+    registerAdapter(SourceModelAdapter());
     registerAdapter(UserModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(ArticleModelAdapter());
+    registerAdapter(SourceModelAdapter());
     registerAdapter(UserModelAdapter());
   }
 }

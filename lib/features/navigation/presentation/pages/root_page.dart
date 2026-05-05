@@ -5,9 +5,6 @@ class RootPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => RootCubit(),
-      child: RootView(),
-    );
+    return BlocProvider(create: (context) => RootCubit(), child: RootView());
   }
 }

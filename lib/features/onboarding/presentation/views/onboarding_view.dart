@@ -1,29 +1,20 @@
 import 'package:newst/imports.dart';
 
-class OnboardingView extends StatelessWidget {
-  OnboardingView({super.key});
+class OnboardingView extends StatefulWidget {
+  const OnboardingView({super.key});
 
+  @override
+  State<OnboardingView> createState() => _OnboardingViewState();
+}
+
+class _OnboardingViewState extends State<OnboardingView> {
   final PageController pageController = PageController();
-  final List<OnboardingModel> screens = [
-    OnboardingModel(
-      image: AppAssets.onboardingOnboarding1,
-      title: "Trending News",
-      description:
-          "Stay in the loop with the biggest breaking stories in a stunning visual slider. Just swipe to explore what's trending right now!",
-    ),
-    OnboardingModel(
-      image: AppAssets.onboardingOnboarding2,
-      title: "Pick What You Love",
-      description:
-          "No more endless scrolling! Tap into your favorite topics like Tech, Politics, or Sports and get personalized news in seconds",
-    ),
-    OnboardingModel(
-      image: AppAssets.onboardingOnboarding3,
-      title: "Save It. Read It Later. Stay Smart.",
-      description:
-          "Found something interesting? Tap the bookmark and come back to it anytime. Never lose a great read again!",
-    ),
-  ];
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +50,11 @@ class OnboardingView extends StatelessWidget {
                     flex: 4,
                     child: PageView.builder(
                       controller: pageController,
-                      itemCount: screens.length,
+                      itemCount: state.screens.length,
                       onPageChanged: (value) =>
                           context.read<OnboardingCubit>().changeIndex(value),
                       itemBuilder: (context, index) {
-                        final OnboardingModel screen = screens[index];
+                        final OnboardingModel screen = state.screens[index];
                         return Column(
                           children: [
                             Gap(AppSizes.h30),
@@ -97,7 +88,7 @@ class OnboardingView extends StatelessWidget {
                     flex: 1,
                     child: CustomIndicator(
                       currentIndex: state.currentIndex,
-                      count: screens.length,
+                      count: state.screens.length,
                     ),
                   ),
                 ],

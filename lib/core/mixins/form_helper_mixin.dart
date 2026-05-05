@@ -18,7 +18,7 @@ mixin FormHelperMixin<T extends StatefulWidget> on State<T> {
     searchC.dispose();
   }
 
-    String? nameValidator(String? value) {
+  String? nameValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return "Please Enter Your Name.";
     }

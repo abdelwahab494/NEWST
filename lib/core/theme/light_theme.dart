@@ -1,4 +1,5 @@
 import 'package:newst/imports.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 ThemeData lightTheme = ThemeData(
   scaffoldBackgroundColor: AppColors.bg1,
@@ -57,8 +58,13 @@ ThemeData lightTheme = ThemeData(
     style: FilledButton.styleFrom(
       backgroundColor: AppColors.primary,
       foregroundColor: AppColors.text4,
-      padding:  EdgeInsets.symmetric(horizontal: AppSizes.w24, vertical:AppSizes.h12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.r6)),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.w24,
+        vertical: AppSizes.h12,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSizes.r6),
+      ),
       fixedSize: Size.fromWidth(double.infinity),
       textStyle: GoogleFonts.libreBaskerville(
         fontWeight: FontWeight.w400,
@@ -100,4 +106,12 @@ ThemeData lightTheme = ThemeData(
     ),
     errorStyle: TextStyle(fontWeight: FontWeight.w700),
   ),
+  extensions: [
+    SkeletonizerConfigData(
+      effect: ShimmerEffect(
+        baseColor: Colors.grey.shade400,
+        highlightColor: Colors.white,
+      ),
+    ),
+  ],
 );

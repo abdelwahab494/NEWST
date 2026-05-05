@@ -28,16 +28,13 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   }
 
   Future<void> starting() async {
-    debugPrint("7- Cubit starting()");
     final result = await startingAppUsecase(NoParams());
 
     result.fold(
       (failure) {
-        debugPrint("8- Cubit Failure: ${failure.message}");
         emit(OnboardingError(failure.message));
       },
       (status) {
-        debugPrint("8- Cubit Success: $status");
         emit(OnboardingNavigate(status));
       },
     );

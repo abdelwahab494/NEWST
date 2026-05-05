@@ -11,10 +11,8 @@ class _SplashViewState extends State<SplashView> {
   @override
   void initState() {
     super.initState();
-    debugPrint("5- Splash initState");
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      debugPrint("6- Splash postFrame");
       context.read<OnboardingCubit>().starting();
     });
   }
@@ -25,24 +23,14 @@ class _SplashViewState extends State<SplashView> {
 
     return BlocConsumer<OnboardingCubit, OnboardingState>(
       listener: (context, state) {
-        debugPrint("13- Splash listener: $state");
-
         if (state is OnboardingNavigate) {
-          debugPrint("14- Navigating to ${state.status}");
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) => BlocProvider.value(
-                value: context.read<OnboardingCubit>(),
-                child: state.status.page,
-              ),
-            ),
+            MaterialPageRoute(builder: (_) => state.status.page),
             (route) => false,
           );
         }
 
-        if (state is OnboardingError) {
-          debugPrint("14- Error: ${state.message}");
-        }
+        if (state is OnboardingError) {}
       },
       builder: (context, state) {
         return Scaffold(

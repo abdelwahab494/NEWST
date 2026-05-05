@@ -15,9 +15,9 @@ class ApiServiceImp implements ApiService {
         ...?params,
       });
       final http.Response response = await http.get(url);
-      return NewsModel.fromJson(jsonDecode(response.body));
+      return NewsModel.fromMap(jsonDecode(response.body));
     } catch (e) {
-      throw Exception("Failed To Load Data: $e");
+      throw ServerFailure(message: "Failed To Load Data: $e");
     }
   }
 }

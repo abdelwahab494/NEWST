@@ -1,6 +1,6 @@
 import 'package:newst/imports.dart';
 
-class OnboardingController extends ChangeNotifier with NotifyListnersMixin{
+class OnboardingController extends ChangeNotifier with NotifyListnersMixin {
   int _currentIndex = 0;
 
   int get currentIndex => _currentIndex;

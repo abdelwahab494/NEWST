@@ -2,11 +2,11 @@ import 'dart:io';
 import 'package:newst/imports.dart';
 
 class ProfileController extends ChangeNotifier {
-  late String _name;
-  late String _email;
+  String _name = "";
+  String _email = "";
   String? _image;
   final bool _isLoading = true;
-  late Country? _country;
+  Country? _country;
 
   String get name => _name;
   String get email => _email;

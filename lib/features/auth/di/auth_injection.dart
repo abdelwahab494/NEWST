@@ -21,7 +21,9 @@ void authInjection() {
   getIt.registerLazySingleton<AuthDatasource>(
     () => AuthHiveDatasource(
       userBox: getIt<Box<UserModel>>(instanceName: HiveHelper.userBoxName),
-      sessionBox: getIt<Box<UserModel>>(instanceName: HiveHelper.sessionBoxName),
+      sessionBox: getIt<Box<UserModel>>(
+        instanceName: HiveHelper.sessionBoxName,
+      ),
     ),
   );
 

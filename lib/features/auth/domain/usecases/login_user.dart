@@ -8,7 +8,7 @@ class LoginUserUseCase extends Usecase<Unit, LoginUserParams> {
 
   @override
   Future<Either<Failure, Unit>> call(LoginUserParams params) {
-    return repo.loginUser(email :params.email,password: params.password);
+    return repo.loginUser(email: params.email, password: params.password);
   }
 }
 

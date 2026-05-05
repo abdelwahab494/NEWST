@@ -5,4 +5,5 @@ final GetIt getIt = GetIt.instance;
 Future<void> init() async {
   onboardingInjection();
   authInjection();
+  newsInjection();
 }

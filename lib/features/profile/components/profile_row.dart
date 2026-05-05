@@ -7,7 +7,7 @@ class ProfileRow extends StatelessWidget {
     required this.title,
     this.trailing,
     this.isRed = false,
-    this.onTap
+    this.onTap,
   });
   final String svgPicture;
   final String title;

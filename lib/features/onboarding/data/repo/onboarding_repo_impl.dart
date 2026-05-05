@@ -46,29 +46,20 @@ class OnboardingRepoImpl implements OnboardingRepo {
   @override
   Future<Either<Failure, StartingEnum>> starting() async {
     try {
-      debugPrint("9- Repo starting()");
-
       final onboarding = await source.getOnboardingBool();
-      debugPrint("10- onboarding: $onboarding");
 
       final isLoggedIn = await source.isLoggedIn();
-      debugPrint("11- isLoggedIn: $isLoggedIn");
 
       if (onboarding != true) {
-        debugPrint("12- go onboarding");
         return const Right(StartingEnum.onboarding);
       }
 
       if (!isLoggedIn) {
-        debugPrint("12- go login");
         return const Right(StartingEnum.login);
       }
 
-      debugPrint("12- go root");
       return const Right(StartingEnum.root);
-    } catch (e, s) {
-      debugPrint("ERROR IN REPO: $e");
-      debugPrintStack(stackTrace: s);
+    } catch (_) {
       return Left(UnExpectedFailure());
     }
   }
