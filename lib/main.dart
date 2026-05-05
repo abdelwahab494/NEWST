@@ -9,12 +9,8 @@ Future<void> main() async {
   await ic.getIt.allReady();
 
   runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (context) => ProfileController()..loadProfileInfo(),
-        ),
-      ],
+    BlocProvider(
+      create: (context) => getIt<NewsCubit>()..getNews(),
       child: MyApp(),
     ),
   );

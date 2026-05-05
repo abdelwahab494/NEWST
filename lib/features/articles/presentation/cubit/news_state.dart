@@ -16,9 +16,10 @@ final class NewsLoaded extends NewsState {
   final List<ArticleEntity> everythingList;
   final List<ArticleEntity> topHeadlinesList;
   final List<ArticleEntity> savedArticlesList;
+  final List<ArticleEntity>? searchList;
   final String selectedCategory;
   bool isSaved(ArticleEntity article) =>
-      savedArticlesList.any((a) => a.urlToImage == article.urlToImage);
+      savedArticlesList.any((a) => a.url == article.url);
   List<String> get categories => [
     "business",
     "entertainment",
@@ -32,6 +33,7 @@ final class NewsLoaded extends NewsState {
     required this.everythingList,
     required this.topHeadlinesList,
     required this.savedArticlesList,
+    this.searchList,
     this.selectedCategory = "business",
   });
 
@@ -39,12 +41,14 @@ final class NewsLoaded extends NewsState {
     List<ArticleEntity>? everythingList,
     List<ArticleEntity>? topHeadlinesList,
     List<ArticleEntity>? savedArticlesList,
+    List<ArticleEntity>? searchList,
     String? selectedCategory,
   }) {
     return NewsLoaded(
       everythingList: everythingList ?? this.everythingList,
       topHeadlinesList: topHeadlinesList ?? this.topHeadlinesList,
       savedArticlesList: savedArticlesList ?? this.savedArticlesList,
+      searchList: searchList ?? this.searchList,
       selectedCategory: selectedCategory ?? this.selectedCategory,
     );
   }
@@ -71,13 +75,4 @@ final class NewsError extends NewsState {
   final String? message;
 
   const NewsError(this.message);
-}
-
-final class NewsSearch extends NewsState {
-  final List<ArticleEntity> searchList;
-
-  const NewsSearch(this.searchList);
-
-  @override
-  List<Object> get props => [searchList];
 }

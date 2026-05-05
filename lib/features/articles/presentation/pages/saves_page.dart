@@ -5,9 +5,6 @@ class SavesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<NewsCubit>()..getNews(loadNews: false),
-      child: SavesView(),
-    );
+    return SavesView();
   }
 }

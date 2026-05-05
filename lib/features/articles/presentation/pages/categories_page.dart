@@ -5,9 +5,6 @@ class CategoriesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<NewsCubit>()..getNews(),
-      child: CategoriesView(),
-    );
+    return CategoriesView();
   }
 }

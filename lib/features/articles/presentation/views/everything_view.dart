@@ -3,12 +3,6 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 class EverythingView extends StatelessWidget {
   const EverythingView({super.key});
-  Future<void> _navigate(BuildContext context, Widget page) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    if (context.mounted) {
-      context.read<NewsCubit>().getNews();
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +46,11 @@ class EverythingView extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final ArticleEntity article = state.everythingList[index];
                       return GestureDetector(
-                        onTap: () =>
-                            _navigate(context, DetailsPage(article: article)),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => DetailsPage(article: article),
+                          ),
+                        ),
                         child: THItem(
                           article: article,
                           isSaved: state.isSaved(article),

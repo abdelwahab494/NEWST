@@ -16,19 +16,12 @@ class EverythingItem extends StatelessWidget {
         content: "content",
       );
 
-  Future<void> _navigate(BuildContext context, Widget page) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    if (context.mounted) {
-      context.read<NewsCubit>().getNews();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         if (article.author == "auther") return;
-        _navigate(context, DetailsPage(article: article));
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailsPage(article: article)));
       },
       child: Container(
         width: AppSizes.w205,

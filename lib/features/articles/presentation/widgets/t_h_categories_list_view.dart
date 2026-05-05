@@ -4,13 +4,6 @@ class THCategoriesListView extends StatelessWidget {
   const THCategoriesListView({super.key, this.showTitle = true});
   final bool showTitle;
 
-  Future<void> _navigate(BuildContext context, Widget page) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    if (context.mounted) {
-      context.read<NewsCubit>().getNews();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
@@ -24,7 +17,7 @@ class THCategoriesListView extends StatelessWidget {
               if (showTitle)
                 ViewAllRow(
                   title: "Categories",
-                  onTap: () => _navigate(context, CategoriesPage()),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CategoriesPage())),
                 ),
               SizedBox(
                 height: AppSizes.h30,

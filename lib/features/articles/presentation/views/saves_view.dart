@@ -3,13 +3,6 @@ import 'package:newst/imports.dart';
 class SavesView extends StatelessWidget {
   const SavesView({super.key});
 
-  Future<void> _navigate(BuildContext context, Widget page) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    if (context.mounted) {
-      context.read<NewsCubit>().getNews();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,8 +46,11 @@ class SavesView extends StatelessWidget {
                           state.savedArticlesList[index];
                       final bool isSaved = state.isSaved(article);
                       return InkWell(
-                        onTap: () =>
-                            _navigate(context, DetailsPage(article: article)),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => DetailsPage(article: article),
+                          ),
+                        ),
                         child: Column(
                           children: [
                             ClipRRect(
@@ -80,8 +76,7 @@ class SavesView extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Flexible(
-                                  flex: 2,
+                                Expanded(
                                   child: Text(
                                     article.author,
                                     maxLines: 1,
@@ -91,31 +86,28 @@ class SavesView extends StatelessWidget {
                                     ).copyWith(color: AppColors.text1),
                                   ),
                                 ),
-                                Flexible(
-                                  child: Text(
-                                    article.publishedAt.formatDate(),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppFonts.time12regular(context)
-                                        .copyWith(
-                                          fontSize: AppSizes.sp10,
-                                          color: AppColors.text1,
-                                        ),
-                                  ),
+                                Text(
+                                  article.publishedAt.formatDate(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppFonts.time12regular(context)
+                                      .copyWith(
+                                        fontSize: AppSizes.sp10,
+                                        color: AppColors.text1,
+                                      ),
                                 ),
-                                Flexible(
-                                  child: GestureDetector(
-                                    onTap: () => context
-                                        .read<NewsCubit>()
-                                        .toggleSave(article),
-                                    child: Icon(
-                                      isSaved
-                                          ? Icons.bookmark
-                                          : Icons.bookmark_outline,
-                                      color: isSaved
-                                          ? Theme.of(context).primaryColor
-                                          : AppColors.text2,
-                                    ),
+                                Gap(AppSizes.w16),
+                                GestureDetector(
+                                  onTap: () => context
+                                      .read<NewsCubit>()
+                                      .toggleSave(article),
+                                  child: Icon(
+                                    isSaved
+                                        ? Icons.bookmark
+                                        : Icons.bookmark_outline,
+                                    color: isSaved
+                                        ? Theme.of(context).primaryColor
+                                        : AppColors.text2,
                                   ),
                                 ),
                               ],

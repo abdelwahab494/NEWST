@@ -20,7 +20,7 @@ class NewsCubit extends Cubit<NewsState> {
   Future<void> getNews({
     GetEverythingParams? everythingParams,
     GetTopHeadlinesParams? topHeadlinesParams,
-     bool loadNews = true,
+    bool loadNews = true,
   }) async {
     emit(NewsLoading());
 
@@ -93,25 +93,25 @@ class NewsCubit extends Cubit<NewsState> {
 
     final curr = state as NewsLoaded;
 
-    if (curr.isSaved(article)) {
+    final isSaved = curr.savedArticlesList.any((e) => e.url == article.url);
+
+    if (isSaved) {
       final result = await unSaveArticleUsecase(UnSaveArticleParams(article));
 
       result.fold((failure) => emit(NewsError(failure.message)), (_) {
-        final updatedSavedArticles = List<ArticleEntity>.from(
-          curr.savedArticlesList,
-        )..removeWhere((e) => e.urlToImage == article.urlToImage);
+        final updated = List<ArticleEntity>.from(curr.savedArticlesList)
+          ..removeWhere((e) => e.url == article.url);
 
-        emit(curr.copyWith(savedArticlesList: updatedSavedArticles));
+        emit(curr.copyWith(savedArticlesList: updated));
       });
     } else {
       final result = await saveArticleUsecase(SaveArticleParams(article));
 
       result.fold((failure) => emit(NewsError(failure.message)), (_) {
-        final updatedSavedArticles = List<ArticleEntity>.from(
-          curr.savedArticlesList,
-        )..add(article);
+        final updated = List<ArticleEntity>.from(curr.savedArticlesList)
+          ..add(article);
 
-        emit(curr.copyWith(savedArticlesList: updatedSavedArticles));
+        emit(curr.copyWith(savedArticlesList: updated));
       });
     }
   }
@@ -119,11 +119,15 @@ class NewsCubit extends Cubit<NewsState> {
   Future<void> searchEverything(GetEverythingParams params) async {
     await Future.delayed(Duration(seconds: 1));
 
+    if (state is! NewsLoaded) return;
+
+    final curr = state as NewsLoaded;
+
     final searchResult = await getEverythingNewsUsecase(params);
 
     searchResult.fold(
       (failure) => emit(NewsError(failure.message)),
-      (searchList) => emit(NewsSearch(searchList)),
+      (searchList) => emit(curr.copyWith(searchList: searchList)),
     );
   }
 }

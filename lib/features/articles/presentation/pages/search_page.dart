@@ -5,9 +5,6 @@ class SearchPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<NewsCubit>(),
-      child: SearchView(),
-    );
+    return SearchView();
   }
 }

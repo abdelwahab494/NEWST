@@ -6,9 +6,6 @@ class DetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<NewsCubit>(),
-      child: DetailsView(article: article),
-    );
+    return DetailsView(article: article);
   }
 }

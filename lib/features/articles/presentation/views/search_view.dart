@@ -56,8 +56,9 @@ class _SearchViewState extends State<SearchView> with FormHelperMixin {
                         ),
                       );
                     }
-                    if (state is! NewsSearch) return SliverToBoxAdapter();
-                    if (state.searchList.isEmpty) {
+                    if (state is! NewsLoaded) return SliverToBoxAdapter();
+                    if (state.searchList == null) return SliverToBoxAdapter();
+                    if (state.searchList!.isEmpty) {
                       return SliverFillRemaining(
                         child: Center(
                           child: Text(
@@ -68,10 +69,10 @@ class _SearchViewState extends State<SearchView> with FormHelperMixin {
                       );
                     }
                     return SliverList.separated(
-                      itemCount: state.searchList.take(10).length,
+                      itemCount: state.searchList!.take(10).length,
                       separatorBuilder: (context, index) => Divider(),
                       itemBuilder: (context, index) {
-                        final ArticleEntity article = state.searchList[index];
+                        final ArticleEntity article = state.searchList![index];
                         return ListTile(
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(

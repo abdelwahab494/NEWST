@@ -57,8 +57,6 @@ export 'package:newst/core/shared/widgets/custom_text_field.dart';
 export 'package:newst/core/shared/widgets/dialogs.dart';
 export 'package:newst/core/theme/light_theme.dart';
 export 'package:newst/core/usecase/usecase.dart';
-export 'package:newst/features/articles/controllers/bookmark_controller.dart';
-export 'package:newst/features/articles/controllers/home_controller.dart';
 export 'package:newst/features/articles/data/datasource/news_local_darasource.dart';
 export 'package:newst/features/articles/data/datasource/news_remote_datasource.dart';
 export 'package:newst/features/articles/data/models/article_model.dart';
