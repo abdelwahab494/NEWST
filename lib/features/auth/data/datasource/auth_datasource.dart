@@ -3,13 +3,7 @@ import 'package:newst/imports.dart';
 abstract class AuthDatasource {
   Future<void> saveUser(UserModel user);
 
-  Future<void> deleteUser(String email);
-
-  Future<List<UserModel>> getAllUsers();
-
   Future<void> loginUser(UserModel user);
-
-  Future<void> logoutUser();
 
   Future<UserModel?> getCurrentUser();
 
@@ -21,28 +15,6 @@ class AuthHiveDatasource implements AuthDatasource {
   final Box<UserModel> sessionBox;
 
   AuthHiveDatasource({required this.userBox, required this.sessionBox});
-
-  @override
-  Future<void> deleteUser(String email) async {
-    try {
-      await userBox.delete(email);
-    } catch (e, s) {
-      debugPrint('saveUser ERROR: $e');
-      debugPrintStack(stackTrace: s);
-      throw CacheException();
-    }
-  }
-
-  @override
-  Future<List<UserModel>> getAllUsers() async {
-    try {
-      return userBox.values.toList();
-    } catch (e, s) {
-      debugPrint('saveUser ERROR: $e');
-      debugPrintStack(stackTrace: s);
-      throw CacheException();
-    }
-  }
 
   @override
   Future<UserModel?> getCurrentUser() async {
@@ -59,17 +31,6 @@ class AuthHiveDatasource implements AuthDatasource {
   Future<void> loginUser(UserModel user) async {
     try {
       await sessionBox.put(HiveHelper.currentUserKey, user);
-    } catch (e, s) {
-      debugPrint('saveUser ERROR: $e');
-      debugPrintStack(stackTrace: s);
-      throw CacheException();
-    }
-  }
-
-  @override
-  Future<void> logoutUser() async {
-    try {
-      await sessionBox.delete(HiveHelper.currentUserKey);
     } catch (e, s) {
       debugPrint('saveUser ERROR: $e');
       debugPrintStack(stackTrace: s);

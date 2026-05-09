@@ -6,4 +6,5 @@ Future<void> init() async {
   onboardingInjection();
   authInjection();
   newsInjection();
+  profileInjection();
 }

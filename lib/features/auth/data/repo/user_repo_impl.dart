@@ -36,18 +36,6 @@ class UserRepoImpl extends UserRepo {
   }
 
   @override
-  Future<Either<Failure, Unit>> logoutUser() async {
-    try {
-      await source.logoutUser();
-      return Right(unit);
-    } on CacheException {
-      return Left(CacheFailure(message: "Failed to Sign Out"));
-    } catch (e) {
-      return Left(UnExpectedFailure());
-    }
-  }
-
-  @override
   Future<Either<Failure, Unit>> signUpUser({
     required String name,
     required String email,

@@ -27,3 +27,7 @@ class UserNotFoundFailure extends Failure {
 class AlreadyRegisteredFailure extends Failure {
   AlreadyRegisteredFailure({super.message});
 }
+
+class PickImageFailure extends Failure {
+  PickImageFailure({super.message});
+}

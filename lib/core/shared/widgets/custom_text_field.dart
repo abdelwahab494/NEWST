@@ -7,12 +7,14 @@ class CustomTextField extends StatefulWidget {
     required this.validator,
     required this.hint,
     required this.title,
+    this.readOnly = false,
     this.fieldType = FieldTypeEnum.text,
   });
   final TextEditingController controller;
   final Function(String? value) validator;
   final String hint, title;
   final FieldTypeEnum fieldType;
+  final bool readOnly;
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -45,6 +47,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) => widget.validator(value),
           obscureText: _obscureText,
+          readOnly: widget.readOnly,
           decoration: InputDecoration(
             hintText: widget.hint,
             suffixIcon: widget.fieldType == FieldTypeEnum.password

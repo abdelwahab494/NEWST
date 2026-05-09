@@ -12,6 +12,4 @@ abstract class UserRepo {
     required String email,
     required String password,
   });
-
-  Future<Either<Failure, Unit>> logoutUser();
 }

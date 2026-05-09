@@ -5,12 +5,10 @@ part 'auth_state.dart';
 class AuthCubit extends Cubit<AuthState> {
   final LoginUserUseCase loginUserUseCase;
   final SignUpUserUseCase signUpUserUseCase;
-  final LogoutUserUseCase logoutUserUseCase;
 
   AuthCubit({
     required this.loginUserUseCase,
     required this.signUpUserUseCase,
-    required this.logoutUserUseCase,
   }) : super(AuthInitial());
 
   Future<void> signUp({
@@ -40,15 +38,6 @@ class AuthCubit extends Cubit<AuthState> {
     result.fold(
       (failure) => emit(AuthError(failure.message)),
       (_) => emit(AuthSuccess("Welcome Back!")),
-    );
-  }
-
-  Future<void> logout() async {
-    final result = await logoutUserUseCase(NoParams());
-
-    result.fold(
-      (failure) => emit(AuthError(failure.message)),
-      (_) => emit(AuthSuccess("Logged Out Successfully")),
     );
   }
 }

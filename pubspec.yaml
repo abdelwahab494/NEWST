@@ -39,6 +39,7 @@ dependencies:
   collection: ^1.19.1
   get_it: ^9.2.1
   html: ^0.15.6
+  country_flags: ^4.1.2
   
 dev_dependencies:
   flutter_test:

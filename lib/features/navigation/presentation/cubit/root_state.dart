@@ -11,7 +11,7 @@ class RootState extends Equatable {
     HomePage(),
     SearchPage(),
     SavesPage(),
-    ProfileScreen(),
+    ProfilePage(),
   ];
 
   RootState copyWith({int? currentIndex}) {

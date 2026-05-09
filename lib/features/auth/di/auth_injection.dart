@@ -33,13 +33,11 @@ void authInjection() {
 
   getIt.registerLazySingleton(() => LoginUserUseCase(getIt<UserRepo>()));
   getIt.registerLazySingleton(() => SignUpUserUseCase(getIt<UserRepo>()));
-  getIt.registerLazySingleton(() => LogoutUserUseCase(getIt<UserRepo>()));
 
   getIt.registerFactory(
     () => AuthCubit(
       loginUserUseCase: getIt(),
       signUpUserUseCase: getIt(),
-      logoutUserUseCase: getIt(),
     ),
   );
 }

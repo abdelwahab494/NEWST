@@ -5,7 +5,7 @@
 import 'package:hive_ce/hive.dart';
 import 'package:newst/features/articles/data/models/article_model.dart';
 import 'package:newst/features/articles/data/models/source_model.dart';
-import 'package:newst/features/auth/data/models/user_model.dart';
+import 'package:newst/core/shared/models/user_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {

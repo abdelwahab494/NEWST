@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:newst/imports.dart';
 
-class LogoutUserUseCase extends Usecase<Unit, NoParams> {
-  final UserRepo repo;
+class LogOutUserUsecase extends Usecase<Unit, NoParams> {
+  final ProfileRepo repo;
 
-  LogoutUserUseCase(this.repo);
+  LogOutUserUsecase(this.repo);
 
   @override
   Future<Either<Failure, Unit>> call(NoParams params) {
